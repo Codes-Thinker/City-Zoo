@@ -46,6 +46,7 @@ const Navbar = () => {
   return (
     <header
       data-aos="fade-down"
+      data-aos-once="true"
       className="sticky top-0 z-50 w-full bg-[#006838] shadow-md"
     >
       <nav className="mx-auto flex h-14 max-w-[1920px] items-center justify-between px-4 sm:h-[60px] sm:px-5">

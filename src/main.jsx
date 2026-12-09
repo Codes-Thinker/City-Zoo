@@ -9,7 +9,8 @@ import App from "./App.jsx";
 AOS.init({
   duration: 800,
   easing: "ease-out-cubic",
-  once: true,
+  once: false,
+  mirror: true,
   offset: 80,
 });
 
