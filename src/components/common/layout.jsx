@@ -12,9 +12,10 @@ const Layout = () => {
   }, [pathname]);
 
   return (
-    <div className="min-h-screen overflow-x-hidden">
+    <div className="min-h-screen overflow-x-clip">
       <Navbar />
       <Outlet />
+      
     </div>
   );
 };

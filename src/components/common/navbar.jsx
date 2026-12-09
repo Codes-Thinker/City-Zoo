@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { NavLink, Link } from "react-router-dom";
 import { FaPaw } from "react-icons/fa";
 import { FiChevronDown, FiMenu, FiX } from "react-icons/fi";
@@ -15,22 +15,12 @@ const links = [
 const languages = ["English", "Arabic"];
 
 const pillClass =
-  "w-fit rounded-lg px-3.5 py-1.5 text-base font-medium text-white transition-all duration-300 hover:bg-[#fdc200] hover:text-[#004d28]";
+  "w-fit rounded-lg px-3 py-1.5 text-sm font-medium text-white transition-all duration-300 hover:bg-[#fdc200] hover:text-[#004d28] sm:px-3.5 sm:text-base";
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const [language, setLanguage] = useState("English");
-
-  useEffect(() => {
-    const handleClickOutside = (e) => {
-      if (!e.target.closest(".lang-dropdown")) {
-        setLangOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
 
   const handleLanguage = (lang) => {
     setLanguage(lang);
@@ -53,53 +43,17 @@ const Navbar = () => {
     </div>
   );
 
-  const renderLanguage = (isMobile) => (
-    <div className="lang-dropdown relative">
-      <button
-        onClick={() => setLangOpen(!langOpen)}
-        className={`flex cursor-pointer items-center gap-1.5 ${pillClass}`}
-      >
-        Languages
-        <FiChevronDown
-          className={`text-base transition-transform duration-300 ${
-            langOpen ? "rotate-180" : ""
-          }`}
-        />
-      </button>
-
-      {isMobile ? (
-        <div
-          className={`overflow-hidden transition-all duration-300 ${
-            langOpen ? "mt-3 max-h-32" : "max-h-0"
-          }`}
-        >
-          {languageList("w-40")}
-        </div>
-      ) : (
-        <div
-          className={`absolute left-0 top-full mt-3 w-40 shadow-xl transition-all duration-300 ${
-            langOpen
-              ? "visible translate-y-0 opacity-100"
-              : "invisible -translate-y-2 opacity-0"
-          }`}
-        >
-          {languageList("w-full")}
-        </div>
-      )}
-    </div>
-  );
-
   return (
     <header
       data-aos="fade-down"
       className="sticky top-0 z-50 w-full bg-[#006838] shadow-md"
     >
-      <nav className="mx-auto flex h-[60px] max-w-[1920px] items-center justify-between px-4 sm:px-5">
+      <nav className="mx-auto flex h-14 max-w-[1920px] items-center justify-between px-4 sm:h-[60px] sm:px-5">
         <Link to="/" className="group flex items-center">
-          <span className="flex h-[38px] w-[38px] items-center justify-center rounded-lg bg-gradient-to-br from-[#00a550] to-[#00793a] text-white shadow transition-transform duration-300 group-hover:-translate-x-1.5 group-hover:scale-110">
-            <FaPaw className="text-lg" />
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#00a550] to-[#00793a] text-white shadow transition-transform duration-300 group-hover:-translate-x-1.5 group-hover:scale-110 sm:h-[38px] sm:w-[38px]">
+            <FaPaw className="text-base sm:text-lg" />
           </span>
-          <span className="ml-2.5 text-xl font-bold text-[#fdc200] transition-transform duration-300 group-hover:translate-x-1.5 group-hover:scale-105 sm:text-2xl">
+          <span className="ml-2 text-xl font-bold text-[#fdc200] transition-transform duration-300 group-hover:translate-x-1.5 group-hover:scale-105 sm:ml-2.5 sm:text-2xl">
             City Zoo
           </span>
         </Link>
@@ -110,7 +64,18 @@ const Navbar = () => {
               {link.name}
             </NavLink>
           ))}
-          {renderLanguage(false)}
+
+          <div className="group relative">
+            <button
+              className={`flex cursor-pointer items-center gap-1.5 group-hover:bg-[#fdc200] group-hover:text-[#004d28] ${pillClass}`}
+            >
+              Languages
+              <FiChevronDown className="text-base transition-transform duration-300 group-hover:rotate-180" />
+            </button>
+            <div className="invisible absolute left-0 top-full w-40 translate-y-2 pt-3 opacity-0 transition-all duration-300 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+              {languageList("shadow-xl")}
+            </div>
+          </div>
         </div>
 
         <div className="flex items-center gap-3">
@@ -124,7 +89,7 @@ const Navbar = () => {
 
           <button
             onClick={() => setMenuOpen(!menuOpen)}
-            className="cursor-pointer text-2xl text-white lg:hidden"
+            className="cursor-pointer text-xl text-white sm:text-2xl lg:hidden"
           >
             {menuOpen ? <FiX /> : <FiMenu />}
           </button>
@@ -136,7 +101,7 @@ const Navbar = () => {
           menuOpen ? "max-h-[500px] border-t border-white/10" : "max-h-0"
         }`}
       >
-        <div className="flex flex-col items-start gap-2 px-4 py-5 sm:px-5">
+        <div className="flex flex-col items-start gap-1.5 px-4 py-4 sm:gap-2 sm:px-5 sm:py-5">
           {links.map((link) => (
             <NavLink
               key={link.name}
@@ -147,11 +112,32 @@ const Navbar = () => {
               {link.name}
             </NavLink>
           ))}
-          {renderLanguage(true)}
+
+          <div>
+            <button
+              onClick={() => setLangOpen(!langOpen)}
+              className={`flex cursor-pointer items-center gap-1.5 ${pillClass}`}
+            >
+              Languages
+              <FiChevronDown
+                className={`text-base transition-transform duration-300 ${
+                  langOpen ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+            <div
+              className={`overflow-hidden transition-all duration-300 ${
+                langOpen ? "mt-2 max-h-32" : "max-h-0"
+              }`}
+            >
+              {languageList("w-40")}
+            </div>
+          </div>
+
           <Link
             to="/login"
             onClick={() => setMenuOpen(false)}
-            className="mt-2 flex w-fit items-center gap-2 rounded-md bg-white px-3.5 py-1.5 text-base font-medium text-[#006838] sm:hidden"
+            className="mt-2 flex w-fit items-center gap-2 rounded-md bg-white px-3 py-1.5 text-sm font-medium text-[#006838] sm:hidden"
           >
             <RiLoginCircleLine className="text-base" />
             Login
