@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import AOS from "aos";
 import Navbar from "./navbar";
+import Footer from "./footer"
 
 const Layout = () => {
   const { pathname } = useLocation();
@@ -15,7 +16,7 @@ const Layout = () => {
     <div className="min-h-screen overflow-x-clip">
       <Navbar />
       <Outlet />
-      
+      <Footer />
     </div>
   );
 };

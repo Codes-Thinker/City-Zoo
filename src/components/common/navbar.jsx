@@ -15,7 +15,7 @@ const links = [
 const languages = ["English", "Arabic"];
 
 const pillClass =
-  "w-fit rounded-lg px-3 py-1.5 text-sm font-medium text-white transition-all duration-300 hover:bg-[#fdc200] hover:text-[#004d28] sm:px-3.5 sm:text-base";
+  "w-fit rounded-lg px-3 py-1.5 text-sm font-medium text-white transition-all duration-300 hover:bg-[#fdc200] hover:text-[#004d28] sm:px-3.5 sm:text-base lg:px-4 lg:py-2 lg:text-lg";
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -33,7 +33,7 @@ const Navbar = () => {
         <button
           key={lang}
           onClick={() => handleLanguage(lang)}
-          className={`block w-full cursor-pointer px-4 py-2.5 text-left text-sm font-medium transition-colors duration-200 hover:bg-[#006838] hover:text-white ${
+          className={`block w-full cursor-pointer px-4 py-2.5 text-left text-sm font-medium transition-colors duration-200 hover:bg-[#006838] hover:text-white lg:text-base ${
             language === lang ? "bg-green-50 text-[#006838]" : "text-gray-700"
           }`}
         >
@@ -49,17 +49,17 @@ const Navbar = () => {
       data-aos-once="true"
       className="sticky top-0 z-50 w-full bg-[#006838] shadow-md"
     >
-      <nav className="mx-auto flex h-14 max-w-[1920px] items-center justify-between px-4 sm:h-[60px] sm:px-5">
+      <nav className="mx-auto flex h-14 max-w-[1920px] items-center justify-between px-4 sm:h-16 sm:px-6 lg:h-[72px]">
         <Link to="/" className="group flex items-center">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#00a550] to-[#00793a] text-white shadow transition-transform duration-300 group-hover:-translate-x-1.5 group-hover:scale-110 sm:h-[38px] sm:w-[38px]">
-            <FaPaw className="text-base sm:text-lg" />
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#00a550] to-[#00793a] text-white shadow transition-transform duration-300 group-hover:-translate-x-1.5 group-hover:scale-110 sm:h-10 sm:w-10 lg:h-11 lg:w-11">
+            <FaPaw className="text-base sm:text-xl lg:text-2xl" />
           </span>
-          <span className="ml-2 text-xl font-bold text-[#fdc200] transition-transform duration-300 group-hover:translate-x-1.5 group-hover:scale-105 sm:ml-2.5 sm:text-2xl">
+          <span className="ml-2 text-xl font-bold text-[#fdc200] transition-transform duration-300 group-hover:translate-x-1.5 group-hover:scale-105 sm:ml-2.5 sm:text-2xl lg:ml-3 lg:text-[26px]">
             City Zoo
           </span>
         </Link>
 
-        <div className="hidden items-center gap-2.5 lg:flex">
+        <div className="hidden items-center gap-3 lg:flex">
           {links.map((link) => (
             <NavLink key={link.name} to={link.path} className={pillClass}>
               {link.name}
@@ -71,9 +71,9 @@ const Navbar = () => {
               className={`flex cursor-pointer items-center gap-1.5 group-hover:bg-[#fdc200] group-hover:text-[#004d28] ${pillClass}`}
             >
               Languages
-              <FiChevronDown className="text-base transition-transform duration-300 group-hover:rotate-180" />
+              <FiChevronDown className="text-lg transition-transform duration-300 group-hover:rotate-180" />
             </button>
-            <div className="invisible absolute left-0 top-full w-40 translate-y-2 pt-3 opacity-0 transition-all duration-300 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+            <div className="invisible absolute left-0 top-full w-44 translate-y-2 pt-3 opacity-0 transition-all duration-300 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
               {languageList("shadow-xl")}
             </div>
           </div>
@@ -82,9 +82,9 @@ const Navbar = () => {
         <div className="flex items-center gap-3">
           <Link
             to="/login"
-            className="hidden items-center gap-2 rounded-md bg-white px-3.5 py-1.5 text-base font-medium text-[#006838] transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:flex"
+            className="hidden items-center gap-2 rounded-md bg-white px-3.5 py-1.5 text-base font-medium text-[#006838] transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:flex lg:px-4 lg:py-2 lg:text-lg"
           >
-            <RiLoginCircleLine className="text-base" />
+            <RiLoginCircleLine className="text-base lg:text-xl" />
             Login
           </Link>
 
@@ -102,7 +102,7 @@ const Navbar = () => {
           menuOpen ? "max-h-[500px] border-t border-white/10" : "max-h-0"
         }`}
       >
-        <div className="flex flex-col items-start gap-1.5 px-4 py-4 sm:gap-2 sm:px-5 sm:py-5">
+        <div className="flex flex-col items-start gap-1.5 px-4 py-4 sm:gap-2 sm:px-6 sm:py-5">
           {links.map((link) => (
             <NavLink
               key={link.name}
