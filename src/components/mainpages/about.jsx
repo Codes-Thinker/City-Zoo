@@ -1,5 +1,11 @@
+import Hero from "../pages/about/hero"
+
 const About = () => {
-  return <main></main>;
+  return (
+    <main>
+      <Hero />
+    </main>
+  );
 };
 
 export default About;
