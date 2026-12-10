@@ -13,7 +13,7 @@ const Hero = () => {
   return (
     <section className="relative flex min-h-[calc(100svh-56px)] w-full items-center justify-center overflow-hidden bg-black px-4 py-14 sm:min-h-[calc(100svh-64px)] sm:px-6 lg:min-h-[calc(100svh-72px)] lg:pb-24">
       <img
-        src="/images/about-hero.jpeg"
+        src="/images/ahero.jpeg"
         alt="Children enjoying a visit to the zoo"
         className="absolute inset-0 h-full w-full object-cover"
       />
