@@ -3,6 +3,7 @@ import MissionVision from "../pages/about/missionvision";
 import CoreValues from "../pages/about/corevalues";
 import Story from "../pages/about/story";
 import Certifications from "../pages/about/certifications"
+import Animals from "../pages/about/animal"
 
 const About = () => {
   return (
@@ -12,6 +13,7 @@ const About = () => {
       <CoreValues />
       <Story />
       <Certifications />
+      <Animals />
     </main>
   );
 };
