@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { FiUsers, FiStar, FiHeart } from "react-icons/fi";
 import { IoTicketOutline } from "react-icons/io5";
 import { FaHeart } from "react-icons/fa";
+import { useTickets } from "../../common/ticketcontext";
 
 const stats = [
   { icon: FiUsers, value: "200+", label: "Animal Species" },
@@ -10,6 +11,8 @@ const stats = [
 ];
 
 const Hero = () => {
+  const { openTickets } = useTickets();
+
   return (
     <section className="relative flex min-h-[calc(100svh-56px)] w-full items-center justify-center overflow-hidden bg-black px-4 py-14 sm:min-h-[calc(100svh-64px)] sm:px-6 lg:min-h-[calc(100svh-72px)] lg:pb-24">
       <img
@@ -71,13 +74,14 @@ const Hero = () => {
           data-aos-delay="500"
           className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:mt-10 sm:gap-4"
         >
-          <Link
-            to="/services"
-            className="flex items-center gap-2.5 rounded-xl bg-[#0f5a2e] px-5 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:px-7 sm:py-4 sm:text-base"
+          <button
+            type="button"
+            onClick={openTickets}
+            className="flex cursor-pointer items-center gap-2.5 rounded-xl bg-[#0f5a2e] px-5 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:px-7 sm:py-4 sm:text-base"
           >
             <IoTicketOutline className="text-xl" />
             Buy Tickets
-          </Link>
+          </button>
           <Link
             to="/contact"
             className="flex items-center gap-2.5 rounded-xl bg-[#fdc200] px-5 py-3 text-sm font-semibold text-slate-900 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:px-7 sm:py-4 sm:text-base"

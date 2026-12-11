@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { FaTicketAlt, FaInfoCircle } from "react-icons/fa";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
+import { useTickets } from "../../common/ticketcontext";
 
 const slides = [
   {
@@ -21,11 +22,12 @@ const slides = [
 const Hero = () => {
   const [current, setCurrent] = useState(0);
   const [touchStart, setTouchStart] = useState(null);
+  const { openTickets } = useTickets();
 
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrent((prev) => (prev + 1) % slides.length);
-    }, 4000);
+    }, 5000);
     return () => clearInterval(timer);
   }, [current]);
 
@@ -85,13 +87,14 @@ const Hero = () => {
               {slide.text}
             </p>
             <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5 sm:mt-7 sm:gap-3.5 lg:mt-8 lg:gap-4">
-              <Link
-                to="/services"
-                className="flex items-center gap-1.5 rounded-lg bg-[#006838] px-3 py-1.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:gap-2 sm:px-3.5 sm:text-base lg:px-4 lg:py-2 lg:text-lg"
+              <button
+                type="button"
+                onClick={openTickets}
+                className="flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#006838] px-3 py-1.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:gap-2 sm:px-3.5 sm:text-base lg:px-4 lg:py-2 lg:text-lg"
               >
                 <FaTicketAlt className="text-sm sm:text-base lg:text-lg" />
                 Buy Tickets
-              </Link>
+              </button>
               <Link
                 to="/about"
                 className="flex items-center gap-1.5 rounded-lg bg-[#fdc200] px-3 py-1.5 text-sm font-semibold text-black transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:gap-2 sm:px-3.5 sm:text-base lg:px-4 lg:py-2 lg:text-lg"

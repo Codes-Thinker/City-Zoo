@@ -15,14 +15,16 @@ const services = [
     text: "Safe & spacious parking.",
     icon: FaParking,
     side: "left",
-    position: "lg:col-start-1 lg:row-start-1 lg:ml-[90px] lg:-mr-[90px]",
+    position:
+      "lg:col-start-1 lg:row-start-1 lg:ml-[50px] lg:-mr-[50px] xl:ml-[90px] xl:-mr-[90px]",
   },
   {
     title: "Zoo Shopping",
     text: "Souvenirs, toys, and more.",
     icon: FaShoppingBag,
     side: "right",
-    position: "lg:col-start-3 lg:row-start-1 lg:mr-[90px] lg:-ml-[90px]",
+    position:
+      "lg:col-start-3 lg:row-start-1 lg:mr-[50px] lg:-ml-[50px] xl:mr-[90px] xl:-ml-[90px]",
   },
   {
     title: "Animal Photos",
@@ -57,21 +59,23 @@ const services = [
     text: "Delicious meals & drinks.",
     icon: FaUtensils,
     side: "left",
-    position: "lg:col-start-1 lg:row-start-4 lg:ml-[90px] lg:-mr-[90px]",
+    position:
+      "lg:col-start-1 lg:row-start-4 lg:ml-[50px] lg:-mr-[50px] xl:ml-[90px] xl:-mr-[90px]",
   },
   {
     title: "Rest House",
     text: "Relax & refresh comfortably.",
     icon: FaBuilding,
     side: "right",
-    position: "lg:col-start-3 lg:row-start-4 lg:mr-[90px] lg:-ml-[90px]",
+    position:
+      "lg:col-start-3 lg:row-start-4 lg:mr-[50px] lg:-ml-[50px] xl:mr-[90px] xl:-ml-[90px]",
   },
 ];
 
 const Facilities = () => {
   return (
-    <section className="w-full bg-gray-50 py-10 sm:py-8 lg:py-10">
-      <div className="mx-auto max-w-[1190px] px-4 sm:px-6 xl:px-0">
+    <section className="w-full bg-gray-50 py-10 sm:py-12 lg:py-14">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div
           data-aos="fade-up"
           className="w-fit rounded-full bg-[#d9f9e4] px-3.5 py-2 text-sm font-semibold uppercase tracking-wider text-[#0a6a30] lg:px-4 lg:py-2.5 lg:text-base"
@@ -96,13 +100,13 @@ const Facilities = () => {
           enjoyable, and memorable.
         </p>
 
-        <div className="mx-auto mt-8 grid max-w-[1190px] grid-cols-1 gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-5 lg:mt-[50px] lg:grid-cols-[1fr_324px_1fr] lg:gap-x-8 lg:gap-y-5">
+        <div className="mt-6 grid grid-cols-1 gap-3 sm:mt-8 sm:grid-cols-2 sm:gap-4 lg:mt-[50px] lg:grid-cols-[1fr_324px_1fr] lg:gap-x-8 lg:gap-y-5">
           <div
             data-aos="zoom-in"
             data-aos-delay="200"
-            className="order-first flex items-center justify-center sm:col-span-2 lg:order-none lg:col-span-1 lg:col-start-2 lg:row-span-4 lg:row-start-1"
+            className="order-2 flex items-center justify-center py-2 sm:col-span-2 sm:py-3 lg:order-none lg:col-span-1 lg:col-start-2 lg:row-span-4 lg:row-start-1 lg:py-0"
           >
-            <div className="h-52 w-52 overflow-hidden rounded-full border-[6px] border-white bg-white shadow-[0_8px_24px_rgba(0,0,0,0.12)] transition-all duration-500 hover:scale-105 hover:shadow-[0_0_50px_rgba(34,197,94,0.45)] sm:h-60 sm:w-60 lg:h-[324px] lg:w-[324px] lg:border-8">
+            <div className="h-44 w-44 overflow-hidden rounded-full border-[6px] border-white bg-white shadow-[0_8px_24px_rgba(0,0,0,0.12)] transition-all duration-500 hover:scale-105 hover:shadow-[0_0_50px_rgba(34,197,94,0.45)] sm:h-60 sm:w-60 lg:h-[324px] lg:w-[324px] lg:border-8">
               <img
                 src="/images/hostrichlarge.jpeg"
                 alt="Crowned crane at City Zoo"
@@ -114,16 +118,17 @@ const Facilities = () => {
           {services.map((service, index) => {
             const Icon = service.icon;
             const isLeft = service.side === "left";
+            const mobileOrder = index < 4 ? "order-1" : "order-3";
 
             return (
               <div
                 key={service.title}
                 data-aos={isLeft ? "fade-right" : "fade-left"}
                 data-aos-delay={Math.floor(index / 2) * 100}
-                className={service.position}
+                className={`${mobileOrder} lg:order-none ${service.position}`}
               >
                 <div
-                  className={`group relative h-full overflow-hidden bg-white p-[18px] shadow-[0_4px_14px_rgba(0,0,0,0.10)] transition-all duration-500 hover:-translate-y-2 hover:shadow-xl lg:p-5 ${
+                  className={`group relative h-full overflow-hidden bg-white p-3.5 shadow-[0_4px_14px_rgba(0,0,0,0.10)] transition-all duration-500 hover:-translate-y-2 hover:shadow-xl sm:p-[18px] lg:p-5 ${
                     isLeft
                       ? "rounded-r-[50px] lg:rounded-r-[60px]"
                       : "rounded-l-[50px] lg:rounded-l-[60px]"
@@ -145,7 +150,7 @@ const Facilities = () => {
                   </div>
 
                   <p
-                    className={`relative mt-1.5 text-sm leading-5 text-gray-600 transition-colors duration-500 group-hover:text-white lg:mt-2 lg:text-[17px] lg:leading-6 ${
+                    className={`relative mt-1 text-sm leading-5 text-gray-600 transition-colors duration-500 group-hover:text-white lg:mt-2 lg:text-[17px] lg:leading-6 ${
                       isLeft ? "" : "pl-[34px] lg:pl-10"
                     }`}
                   >

@@ -32,7 +32,7 @@ const animals = [
   },
   {
     title: "Peacock",
-    text: "Peacocks are essential livestock animals providing milk and meat, playing a major role in agriculture and rural economies.",
+    text: "Peacocks are essential livestock animals providing milk and meat, playing a major role in agriculture and rural  economies.",
     badge: "Domesticated",
     badgeClass: "bg-[#0f1f3d]",
     habitat: "Farms and rural areas",

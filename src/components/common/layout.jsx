@@ -2,15 +2,30 @@ import { useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import AOS from "aos";
 import Navbar from "./navbar";
-import Footer from "./footer"
+import Footer from "./footer";
 
 const Layout = () => {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    window.scrollTo(0, 0);
-    setTimeout(() => AOS.refresh(), 100);
-  }, [pathname]);
+    if (!hash) window.scrollTo(0, 0);
+
+    const timer = setTimeout(() => {
+      if (hash) {
+        const target = document.getElementById(
+          decodeURIComponent(hash.slice(1))
+        );
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else {
+          window.scrollTo(0, 0);
+        }
+      }
+      AOS.refresh();
+    }, 100);
+
+    return () => clearTimeout(timer);
+  }, [pathname, hash]);
 
   return (
     <div className="min-h-screen overflow-x-clip">

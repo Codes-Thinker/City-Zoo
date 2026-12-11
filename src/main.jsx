@@ -5,6 +5,7 @@ import AOS from "aos";
 import "aos/dist/aos.css";
 import "./index.css";
 import App from "./App.jsx";
+import TicketProvider from "./components/common/ticketmodal";
 
 AOS.init({
   duration: 800,
@@ -17,7 +18,9 @@ AOS.init({
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>
+    <TicketProvider>
       <App />
+      </TicketProvider>
     </BrowserRouter>
   </StrictMode>
 );

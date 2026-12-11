@@ -5,6 +5,9 @@ import About from "./components/mainpages/about";
 import Services from "./components/mainpages/services";
 import Events from "./components/mainpages/events";
 import Contact from "./components/mainpages/contact";
+import Login from "./components/mainpages/login";
+import Signup from "./components/mainpages/signup";
+import NotFound from "./components/mainpages/notfound";
 
 const App = () => {
   return (
@@ -15,6 +18,9 @@ const App = () => {
         <Route path="/services" element={<Services />} />
         <Route path="/events" element={<Events />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
+        <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
   );

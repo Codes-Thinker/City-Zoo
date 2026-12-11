@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { FiUsers, FiShield, FiHeart } from "react-icons/fi";
 import { LuLeaf, LuSparkles } from "react-icons/lu";
 import { IoTicketOutline } from "react-icons/io5";
+import { useTickets } from "../../common/ticketcontext";
 
 const values = [
   {
@@ -22,6 +23,8 @@ const values = [
 ];
 
 const CoreValues = () => {
+  const { openTickets } = useTickets();
+
   return (
     <section className="w-full bg-gradient-to-b from-gray-50 to-white pb-16 pt-10">
       <div className="mx-auto max-w-7xl px-6">
@@ -106,13 +109,14 @@ const CoreValues = () => {
                   <FiHeart className="text-xl" />
                   Adopt an Animal
                 </Link>
-                <Link
-                  to="/services"
-                  className="flex items-center gap-2.5 rounded-xl border-2 border-white px-5 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-white/10 sm:px-6 sm:py-3 sm:text-base"
+                <button
+                  type="button"
+                  onClick={openTickets}
+                  className="flex cursor-pointer items-center gap-2.5 rounded-xl border-2 border-white px-5 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-white/10 sm:px-6 sm:py-3 sm:text-base"
                 >
                   <IoTicketOutline className="text-xl" />
                   Buy Tickets
-                </Link>
+                </button>
               </div>
             </div>
           </div>
