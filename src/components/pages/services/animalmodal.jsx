@@ -1,16 +1,18 @@
 import { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
+import { useTranslation } from "react-i18next";
 import { FiMapPin, FiTool, FiZap, FiX } from "react-icons/fi";
 import { LuUtensils } from "react-icons/lu";
 
 const details = [
-  { label: "Habitat", key: "habitat", icon: FiMapPin },
-  { label: "Diet", key: "diet", icon: LuUtensils },
-  { label: "Use", key: "use", icon: FiTool },
-  { label: "Skill", key: "skill", icon: FiZap },
+  { key: "habitat", icon: FiMapPin },
+  { key: "diet", icon: LuUtensils },
+  { key: "use", icon: FiTool },
+  { key: "skill", icon: FiZap },
 ];
 
 const AnimalModal = ({ animal, onClose }) => {
+  const { t } = useTranslation();
   const [current, setCurrent] = useState(null);
   const [show, setShow] = useState(false);
   const overlayRef = useRef(null);
@@ -81,8 +83,8 @@ const AnimalModal = ({ animal, onClose }) => {
             <button
               type="button"
               onClick={onClose}
-              aria-label="Close"
-              className="absolute right-3 top-3 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white text-lg text-slate-800 shadow-md transition-all duration-300 hover:rotate-90 hover:bg-[#fdc200] sm:right-4 sm:top-4"
+              aria-label={t("services.modal.close")}
+              className="absolute end-3 top-3 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white text-lg text-slate-800 shadow-md transition-all duration-300 hover:rotate-90 hover:bg-[#fdc200] sm:end-4 sm:top-4"
             >
               <FiX />
             </button>
@@ -90,15 +92,18 @@ const AnimalModal = ({ animal, onClose }) => {
 
           <div className="p-4 sm:p-6">
             <div className="flex items-start justify-between gap-3">
-              <h3 className="text-xl font-bold leading-7 text-[#0f5a2e] sm:text-2xl sm:leading-8">
+              <h3 className="text-xl font-bold leading-7 text-[#0f5a2e] rtl:leading-8 sm:text-2xl sm:leading-8 rtl:sm:leading-9">
                 {current.title}
               </h3>
-              <span className="shrink-0 rounded-full bg-[#fdc200] px-3 py-1 text-xs font-bold text-[#0b3d1e] sm:px-4 sm:py-1.5 sm:text-sm">
+              <span
+                dir="ltr"
+                className="shrink-0 rounded-full bg-[#fdc200] px-3 py-1 text-xs font-bold text-[#0b3d1e] sm:px-4 sm:py-1.5 sm:text-sm"
+              >
                 ${current.price}
               </span>
             </div>
 
-            <p className="mt-2 text-sm leading-6 text-slate-600 sm:mt-3 sm:text-base sm:leading-7">
+            <p className="mt-2 text-sm leading-6 text-slate-600 rtl:leading-7 sm:mt-3 sm:text-base sm:leading-7 rtl:sm:leading-8">
               {current.text}
             </p>
 
@@ -114,10 +119,10 @@ const AnimalModal = ({ animal, onClose }) => {
                       <Icon />
                     </span>
                     <div className="min-w-0">
-                      <p className="text-[10px] font-medium uppercase tracking-wide text-slate-500 sm:text-xs">
-                        {item.label}
+                      <p className="text-[10px] font-medium uppercase tracking-wide text-slate-500 rtl:tracking-normal sm:text-xs">
+                        {t(`services.modal.${item.key}`)}
                       </p>
-                      <p className="break-words text-xs font-semibold leading-4 text-slate-900 sm:text-sm sm:leading-5">
+                      <p className="break-words text-xs font-semibold leading-4 text-slate-900 rtl:leading-5 sm:text-sm sm:leading-5 rtl:sm:leading-6">
                         {current[item.key]}
                       </p>
                     </div>

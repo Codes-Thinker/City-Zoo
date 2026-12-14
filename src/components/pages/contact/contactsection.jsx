@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import {
   FiMapPin,
   FiMail,
@@ -12,86 +13,43 @@ import {
   FiSend,
 } from "react-icons/fi";
 import { FaPaw, FaHeading } from "react-icons/fa";
+import useDir from "../../../i18n/usedir";
 
-const topics = [
-  "General Inquiry",
-  "Tickets & Booking",
-  "Animal Information",
-  "Events & Carnivals",
-  "School Visits",
-  "Other",
-];
+const topicIds = ["general", "tickets", "animals", "events", "school", "other"];
 
 const fields = [
-  { name: "name", type: "text", placeholder: "Your Full Name", icon: FiUser },
-  {
-    name: "email",
-    type: "email",
-    placeholder: "Your Email Address",
-    icon: FiMail,
-  },
-  {
-    name: "topic",
-    type: "select",
-    placeholder: "Choose a Topic",
-    icon: FiFileText,
-  },
-  { name: "subject", type: "text", placeholder: "Subject", icon: FaHeading },
+  { name: "name", type: "text", icon: FiUser },
+  { name: "email", type: "email", icon: FiMail },
+  { name: "topic", type: "select", icon: FiFileText },
+  { name: "subject", type: "text", icon: FaHeading },
 ];
 
 const contacts = [
-  {
-    icon: FiMail,
-    label: "Email",
-    value: "info@wildlifezoo.com",
-    note: "We'll reply within 24 hours",
-    href: "mailto:info@wildlifezoo.com",
-  },
-  {
-    icon: FiPhone,
-    label: "Phone",
-    value: "+974 4400 0000",
-    note: "Daily 9:00 AM - 6:00 PM",
-    href: "tel:+97444000000",
-  },
-  {
-    icon: FiMapPin,
-    label: "Visit Us",
-    value: "Al Khor Park, Qatar",
-    note: "Open every day",
-  },
+  { icon: FiMail, ltr: true, href: "mailto:info@wildlifezoo.com" },
+  { icon: FiPhone, ltr: true, href: "tel:+97444000000" },
+  { icon: FiMapPin, ltr: false },
 ];
 
 const support = [
-  {
-    icon: FiDownload,
-    label: "Download Tickets",
-    value: "Access your zoo tickets",
-    button: true,
-  },
-  {
-    icon: FiMessageCircle,
-    label: "Visit FAQs",
-    value: "Find answers about zoo timings & events",
-    to: "/",
-  },
+  { icon: FiDownload, button: true },
+  { icon: FiMessageCircle, to: "/" },
 ];
 
 const initial = { name: "", email: "", topic: "", subject: "", message: "" };
 
 const validate = (values) => {
   const errors = {};
-  if (!values.name.trim()) errors.name = "Please enter your full name.";
+  if (!values.name.trim()) errors.name = true;
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim()))
-    errors.email = "Please enter a valid email address.";
-  if (!values.topic) errors.topic = "Please choose a topic.";
-  if (!values.subject.trim()) errors.subject = "Please enter a subject.";
-  if (!values.message.trim()) errors.message = "Please write your message.";
+    errors.email = true;
+  if (!values.topic) errors.topic = true;
+  if (!values.subject.trim()) errors.subject = true;
+  if (!values.message.trim()) errors.message = true;
   return errors;
 };
 
 const inputClass =
-  "h-[58px] w-full rounded-xl border border-[#b9d3c4] bg-white pl-12 pr-4 text-base text-slate-800 outline-none transition-shadow duration-300 placeholder:text-slate-400 hover:shadow-[0_6px_16px_rgba(15,90,46,0.15)] focus:shadow-[0_6px_16px_rgba(15,90,46,0.15)]";
+  "h-[58px] w-full rounded-xl border border-[#b9d3c4] bg-white ps-12 pe-4 text-base text-slate-800 outline-none transition-shadow duration-300 placeholder:text-slate-400 hover:shadow-[0_6px_16px_rgba(15,90,46,0.15)] focus:shadow-[0_6px_16px_rgba(15,90,46,0.15)]";
 
 const cardClass =
   "rounded-[22px] border border-green-200/70 bg-[#f0fdf4] p-5 shadow-[0_20px_50px_rgba(15,90,46,0.12)] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_28px_60px_rgba(15,90,46,0.22)] sm:p-8";
@@ -102,7 +60,7 @@ const CardHeader = ({ icon: Icon, title }) => (
       <span className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-full bg-[#0f3d2a] text-base text-white">
         <Icon />
       </span>
-      <h3 className="text-xl font-bold leading-8 text-black sm:text-2xl">
+      <h3 className="text-xl font-bold leading-8 text-black rtl:leading-9 sm:text-2xl">
         {title}
       </h3>
     </div>
@@ -110,9 +68,9 @@ const CardHeader = ({ icon: Icon, title }) => (
   </div>
 );
 
-const Row = ({ item, padding, showNote }) => {
+const Row = ({ item, text, padding, showNote }) => {
   const Icon = item.icon;
-  const rowClass = `group relative flex w-full items-center gap-4 rounded-xl text-left ${padding}`;
+  const rowClass = `group relative flex w-full items-center gap-4 rounded-xl text-start ${padding}`;
 
   const content = (
     <>
@@ -121,19 +79,19 @@ const Row = ({ item, padding, showNote }) => {
         <Icon />
       </span>
       <span className="relative block min-w-0">
-        <span className="block text-base font-medium leading-6 text-black">
-          {item.label}
+        <span className="block text-base font-medium leading-6 text-black rtl:leading-7">
+          {text.label}
         </span>
         <span
-          className={`block break-words leading-6 text-[#43a773] ${
+          className={`block break-words leading-6 text-[#43a773] rtl:leading-7 ${
             showNote ? "text-base" : "text-sm"
           }`}
         >
-          {item.value}
+          {item.ltr ? <bdi dir="ltr">{text.value}</bdi> : text.value}
         </span>
         {showNote && (
-          <span className="block text-sm leading-5 text-[#fdc200]">
-            {item.note}
+          <span className="block text-sm leading-5 text-[#fdc200] rtl:leading-6">
+            {text.note}
           </span>
         )}
       </span>
@@ -165,6 +123,14 @@ const Row = ({ item, padding, showNote }) => {
 };
 
 const ContactSection = () => {
+  const { t } = useTranslation();
+  const { isRtl } = useDir();
+  const topics = t("contact.team.form.topics", { returnObjects: true });
+  const infoItems = t("contact.team.info.items", { returnObjects: true });
+  const supportItems = t("contact.team.support.items", { returnObjects: true });
+  const fromStart = isRtl ? "fade-left" : "fade-right";
+  const fromEnd = isRtl ? "fade-right" : "fade-left";
+
   const [values, setValues] = useState(initial);
   const [errors, setErrors] = useState({});
   const [sent, setSent] = useState(false);
@@ -178,7 +144,7 @@ const ContactSection = () => {
   const handleChange = (e) => {
     const { name, value } = e.target;
     setValues((prev) => ({ ...prev, [name]: value }));
-    setErrors((prev) => ({ ...prev, [name]: "" }));
+    setErrors((prev) => ({ ...prev, [name]: false }));
   };
 
   const handleSubmit = (e) => {
@@ -193,37 +159,36 @@ const ContactSection = () => {
 
   return (
     <section className="relative w-full overflow-hidden bg-white pb-12 pt-10">
-      <FaPaw className="pointer-events-none absolute left-[38px] top-[83px] hidden rotate-[-15deg] text-[60px] text-[#fdc200]/25 lg:block" />
+      <FaPaw className="pointer-events-none absolute start-[38px] top-[83px] hidden rotate-[-15deg] text-[60px] text-[#fdc200]/25 rtl:rotate-[15deg] lg:block" />
 
       <div className="relative mx-auto max-w-screen-2xl px-4">
         <div className="text-center">
           <h2
             data-aos="fade-up"
-            className="font-['Times_New_Roman',Times,serif] text-[32px] font-bold leading-tight text-[#0b6a35] sm:text-[44px] lg:text-[56px]"
+            className="font-['Times_New_Roman',Times,serif] text-[32px] font-bold leading-tight text-[#0b6a35] rtl:leading-snug sm:text-[44px] lg:text-[56px]"
           >
-            Contact Our Zoo Team
+            {t("contact.team.heading")}
           </h2>
           <p
             data-aos="fade-up"
             data-aos-delay="100"
-            className="mx-auto mt-3 max-w-[680px] text-base leading-7 text-black lg:text-lg lg:leading-[29px]"
+            className="mx-auto mt-3 max-w-[680px] text-base leading-7 text-black rtl:leading-8 lg:text-lg lg:leading-[29px] rtl:lg:leading-8"
           >
-            Have a question, feedback, or a visit to plan? Our friendly team is
-            here to help and will get back to you as soon as possible.
+            {t("contact.team.text")}
           </p>
         </div>
 
         <div className="mt-10 grid grid-cols-1 items-stretch gap-8 lg:mt-16 lg:grid-cols-2 lg:gap-12">
-          <div data-aos="fade-right" className="h-full">
+          <div data-aos={fromStart} className="h-full">
             <div className="flex h-full flex-col overflow-hidden rounded-[22px] border border-green-200/70 bg-[#f0fdf4] shadow-[0_20px_50px_rgba(15,90,46,0.12)] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_28px_60px_rgba(15,90,46,0.22)]">
-              <div className="flex items-center gap-4 bg-gradient-to-r from-[#0f5a2e] to-[#2f8f4e] px-5 py-6 sm:px-8 lg:h-[110px] lg:py-0">
-                <FiSend className="shrink-0 text-2xl text-[#b8c93a]" />
+              <div className="flex items-center gap-4 bg-gradient-to-r from-[#0f5a2e] to-[#2f8f4e] px-5 py-6 rtl:bg-gradient-to-l sm:px-8 lg:h-[110px] lg:py-0">
+                <FiSend className="shrink-0 text-2xl text-[#b8c93a] rtl:-scale-x-100" />
                 <div>
-                  <h3 className="text-xl font-bold leading-7 text-white sm:text-2xl sm:leading-8">
-                    Send us a Message
+                  <h3 className="text-xl font-bold leading-7 text-white rtl:leading-8 sm:text-2xl sm:leading-8 rtl:sm:leading-9">
+                    {t("contact.team.form.title")}
                   </h3>
-                  <p className="text-sm leading-6 text-[#a7f3d0] sm:text-base">
-                    Fill out the form below and we'll get back to you.
+                  <p className="text-sm leading-6 text-[#a7f3d0] rtl:leading-7 sm:text-base">
+                    {t("contact.team.form.subtitle")}
                   </p>
                 </div>
               </div>
@@ -236,31 +201,32 @@ const ContactSection = () => {
                 >
                   {fields.map((field) => {
                     const Icon = field.icon;
+                    const label = t(`contact.team.form.fields.${field.name}`);
                     return (
                       <div key={field.name}>
                         <div className="group relative">
-                          <Icon className="pointer-events-none absolute left-[14px] top-1/2 z-10 -translate-y-1/2 text-xl text-[#0f5a2e] transition-colors duration-300 group-focus-within:text-[#fdc200] group-hover:text-[#fdc200]" />
+                          <Icon className="pointer-events-none absolute start-[14px] top-1/2 z-10 -translate-y-1/2 text-xl text-[#0f5a2e] transition-colors duration-300 group-focus-within:text-[#fdc200] group-hover:text-[#fdc200]" />
                           {field.type === "select" ? (
                             <select
                               name={field.name}
                               value={values[field.name]}
                               onChange={handleChange}
-                              aria-label={field.placeholder}
+                              aria-label={label}
                               aria-invalid={Boolean(errors[field.name])}
                               className={`${inputClass} cursor-pointer appearance-none ${
                                 values[field.name] ? "" : "text-slate-400"
                               }`}
                             >
                               <option value="" disabled hidden>
-                                {field.placeholder}
+                                {label}
                               </option>
-                              {topics.map((topic) => (
+                              {topicIds.map((id, index) => (
                                 <option
-                                  key={topic}
-                                  value={topic}
+                                  key={id}
+                                  value={id}
                                   className="text-slate-800"
                                 >
-                                  {topic}
+                                  {topics[index]}
                                 </option>
                               ))}
                             </select>
@@ -270,16 +236,16 @@ const ContactSection = () => {
                               name={field.name}
                               value={values[field.name]}
                               onChange={handleChange}
-                              placeholder={field.placeholder}
-                              aria-label={field.placeholder}
+                              placeholder={label}
+                              aria-label={label}
                               aria-invalid={Boolean(errors[field.name])}
                               className={inputClass}
                             />
                           )}
                         </div>
                         {errors[field.name] && (
-                          <p className="mt-1.5 text-sm text-red-600">
-                            {errors[field.name]}
+                          <p className="mt-1.5 text-sm text-red-600 rtl:leading-6">
+                            {t(`contact.team.form.errors.${field.name}`)}
                           </p>
                         )}
                       </div>
@@ -291,14 +257,14 @@ const ContactSection = () => {
                       name="message"
                       value={values.message}
                       onChange={handleChange}
-                      placeholder="Your Message"
-                      aria-label="Your Message"
+                      placeholder={t("contact.team.form.fields.message")}
+                      aria-label={t("contact.team.form.fields.message")}
                       aria-invalid={Boolean(errors.message)}
                       className="h-[155px] w-full resize-y rounded-xl border border-[#b9d3c4] bg-white p-4 text-base text-slate-800 outline-none transition-shadow duration-300 placeholder:text-slate-400 hover:shadow-[0_6px_16px_rgba(15,90,46,0.15)] focus:shadow-[0_6px_16px_rgba(15,90,46,0.15)]"
                     />
                     {errors.message && (
-                      <p className="mt-1.5 text-sm text-red-600">
-                        {errors.message}
+                      <p className="mt-1.5 text-sm text-red-600 rtl:leading-6">
+                        {t("contact.team.form.errors.message")}
                       </p>
                     )}
                   </div>
@@ -307,16 +273,16 @@ const ContactSection = () => {
                     type="submit"
                     className="flex h-14 w-full cursor-pointer items-center justify-center gap-2.5 rounded-xl bg-[#10552e] text-base font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110"
                   >
-                    <FiSend className="text-lg" />
-                    Send Message
+                    <FiSend className="text-lg rtl:-scale-x-100" />
+                    {t("contact.team.form.send")}
                   </button>
 
                   {sent && (
                     <p
                       role="status"
-                      className="text-center text-base font-medium text-[#0f5a2e]"
+                      className="text-center text-base font-medium text-[#0f5a2e] rtl:leading-7"
                     >
-                      Message sent. Thank you for contacting us!
+                      {t("contact.team.form.sent")}
                     </p>
                   )}
                 </form>
@@ -325,14 +291,18 @@ const ContactSection = () => {
           </div>
 
           <div className="flex flex-col gap-8">
-            <div data-aos="fade-left">
+            <div data-aos={fromEnd}>
               <div className={cardClass}>
-                <CardHeader icon={FiMapPin} title="Contact Information" />
+                <CardHeader
+                  icon={FiMapPin}
+                  title={t("contact.team.info.title")}
+                />
                 <div className="mt-6 flex flex-col gap-6">
-                  {contacts.map((item) => (
+                  {contacts.map((item, index) => (
                     <Row
-                      key={item.label}
+                      key={index}
                       item={item}
+                      text={infoItems[index]}
                       padding="min-h-[96px] p-3"
                       showNote
                     />
@@ -341,14 +311,18 @@ const ContactSection = () => {
               </div>
             </div>
 
-            <div data-aos="fade-left" data-aos-delay="150">
+            <div data-aos={fromEnd} data-aos-delay="150">
               <div className={cardClass}>
-                <CardHeader icon={FiHelpCircle} title="Quick Support" />
+                <CardHeader
+                  icon={FiHelpCircle}
+                  title={t("contact.team.support.title")}
+                />
                 <div className="mt-6 flex flex-col gap-5">
-                  {support.map((item) => (
+                  {support.map((item, index) => (
                     <Row
-                      key={item.label}
+                      key={index}
                       item={item}
+                      text={supportItems[index]}
                       padding="p-4"
                       showNote={false}
                     />

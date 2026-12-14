@@ -1,110 +1,59 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, Fragment } from "react";
+import { useTranslation } from "react-i18next";
 import AOS from "aos";
-import { FiArrowRight, FiClock } from "react-icons/fi";
+import { FiArrowRight, FiArrowLeft, FiClock } from "react-icons/fi";
 import { useTickets } from "../../common/ticketcontext";
+import useDir from "../../../i18n/usedir";
 
-const tabs = ["All", "Shows", "Animal Encounters", "Carnivals"];
+const tabs = ["all", "shows", "encounters", "carnivals"];
 
 const events = [
-  {
-    id: 1,
-    title: "Penguin Feeding Show",
-    subtitle: "Live Performance",
-    text: "Watch adorable penguins being fed by our zookeepers. Fun for all ages!",
-    date: "Sep 15, 2025",
-    category: "Shows",
-    image: "/images/ea1.avif",
-  },
-  {
-    id: 2,
-    title: "Lion Roar Experience",
-    subtitle: "Close-Up Adventure",
-    text: "Get close to the King of the Jungle in a safe, thrilling environment.",
-    date: "Sep 20, 2025",
-    category: "Animal Encounters",
-    image: "/images/ea2.jpg",
-  },
-  {
-    id: 3,
-    title: "Giraffe Meet & Greet",
-    subtitle: "Family Fun",
-    text: "Feed and interact with our friendly giraffes. A perfect photo opportunity!",
-    date: "Sep 25, 2025",
-    category: "Animal Encounters",
-    image: "/images/ea3.jpg",
-  },
-  {
-    id: 4,
-    title: "Aviary Bird Watching",
-    subtitle: "Al Khor Park",
-    text: "Explore an expansive aviary featuring peacocks, lovebirds, flamingos, parrots, and geese—a birdwatcher’s paradise!",
-    date: "Oct 10, 2025",
-    category: "Animal Encounters",
-    image: "/images/ea4.webp",
-  },
-  {
-    id: 5,
-    title: "Panda House Visit",
-    subtitle: "Special Exhibit",
-    text: "Meet Suhail & Thuraya, Qatar’s first giant pandas at Al Khor—an exclusive and unforgettable experience.",
-    date: "Oct 25, 2025",
-    category: "Animal Encounters",
-    image: "/images/ea5.webp",
-  },
-  {
-    id: 6,
-    title: "Zoo Funfair & Carnival",
-    subtitle: "Stalls, Rides & Games",
-    text: "A full-day festival with food stalls, rides, live music, and clowns!",
-    date: "Oct 5, 2025",
-    category: "Carnivals",
-    image: "/images/ea6.jpg",
-  },
-  {
-    id: 7,
-    title: "Miniature Train Ride",
-    subtitle: "Family Fun",
-    text: "Ride through beautiful green landscapes of Al Khor Park & Zoo on a charming mini train—perfect for families.",
-    date: "Oct 12, 2025",
-    category: "Carnivals",
-    image: "/images/ea7.jpg",
-  },
-  {
-    id: 8,
-    title: "Zoo Museum Tour",
-    subtitle: "Educational Exhibit",
-    text: "Tour the on-site museum at Al Khor Park to learn about local wildlife, conservation efforts, and the region’s ecosystem.",
-    date: "Oct 15, 2025",
-    category: "Carnivals",
-    image: "/images/ea8.jpeg",
-  },
-  {
-    id: 9,
-    title: "Baladna Farm Adventure",
-    subtitle: "Animal Farm Experience",
-    text: "Visit Baladna Park to meet cows, emus, wallabies, peacocks, and enjoy activities like ziplining, go-karts, and archery.",
-    date: "Oct 20, 2025",
-    category: "Carnivals",
-    image: "/images/ea9.jpg",
-  },
+  { id: 1, category: "shows", image: "/images/ea1.avif" },
+  { id: 2, category: "encounters", image: "/images/ea2.jpg" },
+  { id: 3, category: "encounters", image: "/images/ea3.jpg" },
+  { id: 4, category: "encounters", image: "/images/ea4.webp" },
+  { id: 5, category: "encounters", image: "/images/ea5.webp" },
+  { id: 6, category: "carnivals", image: "/images/ea6.jpg" },
+  { id: 7, category: "carnivals", image: "/images/ea7.jpg" },
+  { id: 8, category: "carnivals", image: "/images/ea8.jpeg" },
+  { id: 9, category: "carnivals", image: "/images/ea9.jpg" },
 ];
 
+const headingStyles = {
+  plain: "text-[#0f5a2e]",
+  highlight: "text-[#ff9f00]",
+};
+
 const EventList = () => {
-  const [active, setActive] = useState("All");
+  const { t } = useTranslation();
+  const { isRtl } = useDir();
   const { openTickets } = useTickets();
+  const heading = t("events.list.heading", { returnObjects: true });
+  const texts = t("events.list.items", { returnObjects: true });
+  const [active, setActive] = useState("all");
+
+  const all = useMemo(
+    () => events.map((event, index) => ({ ...event, ...texts[index] })),
+    [texts]
+  );
 
   const list = useMemo(
     () =>
-      active === "All"
-        ? events
-        : events.filter((event) => event.category === active),
-    [active]
+      active === "all"
+        ? all
+        : all.filter((event) => event.category === active),
+    [all, active]
   );
 
   useEffect(() => {
     const timer = setTimeout(() => AOS.refreshHard(), 50);
     return () => clearTimeout(timer);
   }, [active]);
+
+  const Arrow = isRtl ? FiArrowLeft : FiArrowRight;
+  const arrowMove = isRtl
+    ? "group-hover/btn:-translate-x-1"
+    : "group-hover/btn:translate-x-1";
 
   return (
     <section className="w-full bg-[#f0fdf4] pb-12 pt-10 lg:pb-16 lg:pt-12">
@@ -121,7 +70,7 @@ const EventList = () => {
                   : "text-[#0f5a2e] hover:bg-[#d6f8e2]"
               }`}
             >
-              {tab}
+              {t(`events.list.tabs.${tab}`)}
             </button>
           </div>
         ))}
@@ -129,10 +78,14 @@ const EventList = () => {
 
       <h2
         data-aos="fade-up"
-        className="mt-10 px-4 text-center text-[28px] font-bold leading-tight sm:text-[34px] lg:mt-20 lg:text-[40px]"
+        className="mt-10 px-4 text-center text-[28px] font-bold leading-tight rtl:leading-snug sm:text-[34px] lg:mt-20 lg:text-[40px]"
       >
-        <span className="text-[#0f5a2e]">Our</span>{" "}
-        <span className="text-[#ff9f00]">Exciting Events</span>
+        {heading.map((part, index) => (
+          <Fragment key={index}>
+            {index > 0 && " "}
+            <span className={headingStyles[part.style]}>{part.text}</span>
+          </Fragment>
+        ))}
       </h2>
 
       <div className="mx-auto mt-8 grid max-w-screen-2xl grid-cols-1 gap-6 px-4 sm:grid-cols-2 sm:gap-8 sm:px-6 lg:mt-12 lg:grid-cols-3 lg:gap-12 lg:px-12">
@@ -150,22 +103,22 @@ const EventList = () => {
                   className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent via-45% to-transparent" />
-                <span className="absolute right-3 top-3 rounded-full bg-[#0f5a2e] px-2 text-sm font-semibold uppercase leading-6 text-[#fdc200]">
-                  {event.category}
+                <span className="absolute end-3 top-3 rounded-full bg-[#0f5a2e] px-2 text-sm font-semibold uppercase leading-6 text-[#fdc200]">
+                  {t(`events.list.tabs.${event.category}`)}
                 </span>
-                <span className="absolute bottom-3 left-3 text-[15px] font-bold leading-6 text-[#fdc200]">
+                <span className="absolute bottom-3 start-3 text-[15px] font-bold leading-6 text-[#fdc200]">
                   {event.date}
                 </span>
               </div>
 
               <div className="flex flex-1 flex-col px-4 pb-5 pt-5">
-                <h3 className="text-2xl font-bold leading-8 text-[#0b5a29]">
+                <h3 className="text-2xl font-bold leading-8 text-[#0b5a29] rtl:leading-9">
                   {event.title}
                 </h3>
-                <p className="mt-0.5 text-base leading-6 text-[#00a63e]">
+                <p className="mt-0.5 text-base leading-6 text-[#00a63e] rtl:leading-7">
                   {event.subtitle}
                 </p>
-                <p className="mt-1.5 text-base leading-6 text-slate-600">
+                <p className="mt-1.5 text-base leading-6 text-slate-600 rtl:leading-7">
                   {event.text}
                 </p>
 
@@ -173,15 +126,17 @@ const EventList = () => {
                   <button
                     type="button"
                     onClick={openTickets}
-                    className="group/btn flex h-11 cursor-pointer items-center gap-2 rounded-full bg-gradient-to-r from-[#006838] from-40% to-[#e6c200] px-5 text-base font-medium text-white transition-all duration-300 hover:brightness-110"
+                    className="group/btn flex h-11 cursor-pointer items-center gap-2 rounded-full bg-gradient-to-r from-[#006838] from-40% to-[#e6c200] px-5 text-base font-medium text-white transition-all duration-300 hover:brightness-110 rtl:bg-gradient-to-l"
                   >
-                    Get Tickets
-                    <FiArrowRight className="text-base transition-transform duration-300 group-hover/btn:translate-x-1" />
+                    {t("events.list.getTickets")}
+                    <Arrow
+                      className={`text-base transition-transform duration-300 ${arrowMove}`}
+                    />
                   </button>
 
                   <span className="flex items-center gap-1.5 text-[15px] text-slate-500">
                     <FiClock className="text-sm" />
-                    2 hours
+                    {t("events.list.duration")}
                   </span>
                 </div>
               </div>

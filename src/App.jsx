@@ -8,6 +8,8 @@ import Contact from "./components/mainpages/contact";
 import Login from "./components/mainpages/login";
 import Signup from "./components/mainpages/signup";
 import NotFound from "./components/mainpages/notfound";
+import GuestOnly from "./app/guards/guestonly";
+import { adminRoutes } from "./app/router";
 
 const App = () => {
   return (
@@ -18,10 +20,13 @@ const App = () => {
         <Route path="/services" element={<Services />} />
         <Route path="/events" element={<Events />} />
         <Route path="/contact" element={<Contact />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/signup" element={<Signup />} />
+        <Route element={<GuestOnly />}>
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<Signup />} />
+        </Route>
         <Route path="*" element={<NotFound />} />
       </Route>
+      {adminRoutes}
     </Routes>
   );
 };

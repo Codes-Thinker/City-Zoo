@@ -4,7 +4,9 @@ import { BrowserRouter } from "react-router-dom";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import "./index.css";
+import "./i18n";
 import App from "./App.jsx";
+import AuthProvider from "./context/authcontext";
 import TicketProvider from "./components/common/ticketmodal";
 
 AOS.init({
@@ -18,9 +20,11 @@ AOS.init({
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>
-    <TicketProvider>
-      <App />
-      </TicketProvider>
+      <AuthProvider>
+        <TicketProvider>
+          <App />
+        </TicketProvider>
+      </AuthProvider>
     </BrowserRouter>
   </StrictMode>
 );

@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useMemo, useCallback } from "react";
+import { useTranslation } from "react-i18next";
 import { FaPaw, FaTimes, FaCheck } from "react-icons/fa";
 import { TicketContext } from "./ticketcontext";
 
@@ -13,24 +14,26 @@ const getToday = () => {
 
 const validate = (values, today) => {
   const errors = {};
-  if (!values.name.trim()) errors.name = "Please enter your full name.";
+  if (!values.name.trim()) errors.name = "name";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim()))
-    errors.email = "Please enter a valid email address.";
+    errors.email = "email";
   const count = Number(values.tickets);
   if (!Number.isInteger(count) || count < 1 || count > 20)
-    errors.tickets = "Enter a number from 1 to 20.";
-  if (!values.date) errors.date = "Please choose a date.";
-  else if (values.date < today)
-    errors.date = "Please choose today or a future date.";
+    errors.tickets = "tickets";
+  if (!values.date) errors.date = "dateMissing";
+  else if (values.date < today) errors.date = "datePast";
   return errors;
 };
 
-const formatDate = (value) =>
-  new Date(`${value}T00:00:00`).toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
+const formatDate = (value, language) =>
+  new Date(`${value}T00:00:00`).toLocaleDateString(
+    language.startsWith("ar") ? "ar-u-nu-latn" : "en-US",
+    {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    }
+  );
 
 const inputClass = (hasError) =>
   `h-11 w-full rounded-xl border bg-white px-3 text-base text-slate-800 shadow-[0_2px_6px_rgba(0,0,0,0.08)] outline-none transition-all duration-300 placeholder:text-slate-400 focus:border-[#0b6a35] focus:ring-4 focus:ring-[#0b6a35]/15 sm:h-12 sm:px-4 ${
@@ -46,16 +49,24 @@ const Field = ({ id, label, error, className = "", children }) => (
       {label}
     </label>
     {children}
-    {error && <p className="mt-1 text-xs text-red-600 sm:mt-1.5 sm:text-sm">{error}</p>}
+    {error && (
+      <p className="mt-1 text-xs text-red-600 rtl:leading-5 sm:mt-1.5 sm:text-sm">
+        {error}
+      </p>
+    )}
   </div>
 );
 
 const TicketModal = ({ open, onClose }) => {
+  const { t, i18n } = useTranslation();
   const [values, setValues] = useState(initial);
   const [errors, setErrors] = useState({});
   const [booked, setBooked] = useState(null);
   const nameRef = useRef(null);
   const today = getToday();
+
+  const message = (field) =>
+    errors[field] ? t(`ticket.errors.${errors[field]}`) : "";
 
   useEffect(() => {
     if (!open) return;
@@ -104,13 +115,10 @@ const TicketModal = ({ open, onClose }) => {
   const count = booked ? Number(booked.tickets) : 0;
   const summary = booked
     ? [
-        { label: "Name", value: booked.name.trim() },
-        { label: "Email", value: booked.email.trim() },
-        {
-          label: "Tickets",
-          value: `${count} ${count === 1 ? "ticket" : "tickets"}`,
-        },
-        { label: "Date", value: formatDate(booked.date) },
+        { key: "name", value: booked.name.trim() },
+        { key: "email", value: booked.email.trim(), ltr: true },
+        { key: "tickets", value: t("ticket.count", { count }) },
+        { key: "date", value: formatDate(booked.date, i18n.language) },
       ]
     : [];
 
@@ -136,8 +144,8 @@ const TicketModal = ({ open, onClose }) => {
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close"
-            className="absolute right-3 top-3 z-10 flex h-9 w-9 cursor-pointer items-center justify-center text-base text-slate-500 transition-all duration-300 hover:rotate-90 hover:text-slate-900 sm:right-4 sm:top-4 sm:text-lg"
+            aria-label={t("ticket.close")}
+            className="absolute end-3 top-3 z-10 flex h-9 w-9 cursor-pointer items-center justify-center text-base text-slate-500 transition-all duration-300 hover:rotate-90 hover:text-slate-900 sm:end-4 sm:top-4 sm:text-lg"
           >
             <FaTimes />
           </button>
@@ -149,26 +157,25 @@ const TicketModal = ({ open, onClose }) => {
               </span>
               <h2
                 id="ticket-title"
-                className="mt-3 text-xl font-bold text-[#0b6a35] sm:mt-4 sm:text-3xl"
+                className="mt-3 text-xl font-bold text-[#0b6a35] rtl:leading-snug sm:mt-4 sm:text-3xl"
               >
-                Booking confirmed!
+                {t("ticket.success.title")}
               </h2>
-              <p className="mt-1.5 text-sm text-slate-600 sm:mt-2">
-                Thank you for booking with City Zoo. Here are your booking
-                details.
+              <p className="mt-1.5 text-sm text-slate-600 rtl:leading-6 sm:mt-2">
+                {t("ticket.success.text")}
               </p>
 
-              <ul className="mt-4 w-full max-w-md divide-y divide-green-100 rounded-2xl bg-[#f0fdf4] px-4 text-left sm:mt-6 sm:px-5">
+              <ul className="mt-4 w-full max-w-md divide-y divide-green-100 rounded-2xl bg-[#f0fdf4] px-4 text-start sm:mt-6 sm:px-5">
                 {summary.map((row) => (
                   <li
-                    key={row.label}
+                    key={row.key}
                     className="flex items-center justify-between gap-4 py-2.5 text-sm sm:py-3 sm:text-base"
                   >
                     <span className="font-semibold text-[#0b5a29]">
-                      {row.label}
+                      {t(`ticket.fields.${row.key}`)}
                     </span>
-                    <span className="break-all text-right text-slate-700">
-                      {row.value}
+                    <span className="break-all text-end text-slate-700">
+                      {row.ltr ? <bdi dir="ltr">{row.value}</bdi> : row.value}
                     </span>
                   </li>
                 ))}
@@ -177,9 +184,9 @@ const TicketModal = ({ open, onClose }) => {
               <button
                 type="button"
                 onClick={onClose}
-                className="mt-5 h-12 w-full cursor-pointer rounded-xl bg-gradient-to-r from-[#006838] from-40% to-[#02574a] text-base font-bold text-white shadow-[0_10px_20px_rgba(0,104,56,0.3)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 sm:mt-8 sm:h-[52px] sm:rounded-2xl sm:text-lg"
+                className="mt-5 h-12 w-full cursor-pointer rounded-xl bg-gradient-to-r from-[#006838] from-40% to-[#02574a] text-base font-bold text-white shadow-[0_10px_20px_rgba(0,104,56,0.3)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 rtl:bg-gradient-to-l sm:mt-8 sm:h-[52px] sm:rounded-2xl sm:text-lg"
               >
-                Done
+                {t("ticket.success.done")}
               </button>
             </div>
           ) : (
@@ -190,12 +197,12 @@ const TicketModal = ({ open, onClose }) => {
                 </span>
                 <h2
                   id="ticket-title"
-                  className="mt-2 text-xl font-bold leading-7 text-[#0b6a35] sm:mt-3 sm:text-3xl sm:leading-9"
+                  className="mt-2 text-xl font-bold leading-7 text-[#0b6a35] rtl:leading-8 sm:mt-3 sm:text-3xl sm:leading-9 rtl:sm:leading-10"
                 >
-                  Book Your Tickets
+                  {t("ticket.title")}
                 </h2>
-                <p className="mt-1 px-4 text-xs leading-4 text-slate-600 sm:mt-2 sm:px-0 sm:text-sm sm:leading-5">
-                  Experience a day full of adventure and wildlife at City Zoo
+                <p className="mt-1 px-4 text-xs leading-4 text-slate-600 rtl:leading-5 sm:mt-2 sm:px-0 sm:text-sm sm:leading-5 rtl:sm:leading-6">
+                  {t("ticket.subtitle")}
                 </p>
               </div>
 
@@ -204,7 +211,11 @@ const TicketModal = ({ open, onClose }) => {
                 onSubmit={handleSubmit}
                 className="mt-3 flex flex-col gap-3.5 sm:mt-2 sm:gap-6"
               >
-                <Field id="ticket-name" label="Full Name" error={errors.name}>
+                <Field
+                  id="ticket-name"
+                  label={t("ticket.fields.name")}
+                  error={message("name")}
+                >
                   <input
                     ref={nameRef}
                     id="ticket-name"
@@ -213,7 +224,7 @@ const TicketModal = ({ open, onClose }) => {
                     autoComplete="name"
                     value={values.name}
                     onChange={handleChange}
-                    placeholder="Enter your name"
+                    placeholder={t("ticket.placeholders.name")}
                     aria-invalid={Boolean(errors.name)}
                     className={inputClass(errors.name)}
                   />
@@ -221,8 +232,8 @@ const TicketModal = ({ open, onClose }) => {
 
                 <Field
                   id="ticket-email"
-                  label="Email Address"
-                  error={errors.email}
+                  label={t("ticket.fields.email")}
+                  error={message("email")}
                 >
                   <input
                     id="ticket-email"
@@ -231,7 +242,7 @@ const TicketModal = ({ open, onClose }) => {
                     autoComplete="email"
                     value={values.email}
                     onChange={handleChange}
-                    placeholder="Enter your email"
+                    placeholder={t("ticket.placeholders.email")}
                     aria-invalid={Boolean(errors.email)}
                     className={inputClass(errors.email)}
                   />
@@ -240,8 +251,8 @@ const TicketModal = ({ open, onClose }) => {
                 <div className="grid grid-cols-1 gap-3.5 min-[380px]:grid-cols-2 min-[380px]:gap-3 sm:gap-4">
                   <Field
                     id="ticket-count"
-                    label="Tickets"
-                    error={errors.tickets}
+                    label={t("ticket.fields.tickets")}
+                    error={message("tickets")}
                     className="min-w-0"
                   >
                     <input
@@ -254,7 +265,7 @@ const TicketModal = ({ open, onClose }) => {
                       step="1"
                       value={values.tickets}
                       onChange={handleChange}
-                      placeholder="e.g. 2"
+                      placeholder={t("ticket.placeholders.tickets")}
                       aria-invalid={Boolean(errors.tickets)}
                       className={`${inputClass(
                         errors.tickets
@@ -264,8 +275,8 @@ const TicketModal = ({ open, onClose }) => {
 
                   <Field
                     id="ticket-date"
-                    label="Date"
-                    error={errors.date}
+                    label={t("ticket.fields.date")}
+                    error={message("date")}
                     className="min-w-0"
                   >
                     <input
@@ -283,9 +294,9 @@ const TicketModal = ({ open, onClose }) => {
 
                 <button
                   type="submit"
-                  className="mt-1 h-12 w-full cursor-pointer rounded-xl bg-gradient-to-r from-[#006838] from-40% to-[#02574a] text-base font-bold text-white shadow-[0_10px_20px_rgba(0,104,56,0.3)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 sm:mt-4 sm:h-[52px] sm:rounded-2xl sm:text-lg"
+                  className="mt-1 h-12 w-full cursor-pointer rounded-xl bg-gradient-to-r from-[#006838] from-40% to-[#02574a] text-base font-bold text-white shadow-[0_10px_20px_rgba(0,104,56,0.3)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 rtl:bg-gradient-to-l sm:mt-4 sm:h-[52px] sm:rounded-2xl sm:text-lg"
                 >
-                  Confirm Purchase
+                  {t("ticket.confirm")}
                 </button>
               </form>
             </>

@@ -1,19 +1,23 @@
+import { useTranslation } from "react-i18next";
 import { FaPaw, FaUsers, FaCertificate } from "react-icons/fa";
 import { FaShieldHalved } from "react-icons/fa6";
 
 const stats = [
-  { icon: FaPaw, value: "12,345", label: "Total Animals" },
-  { icon: FaUsers, value: "6,789", label: "Daily Visitors" },
-  { icon: FaCertificate, value: "2,345", label: "Total Memberships" },
-  { icon: FaShieldHalved, value: "4,567", label: "Save Wildlife" },
+  { icon: FaPaw, value: "12,345" },
+  { icon: FaUsers, value: "6,789" },
+  { icon: FaCertificate, value: "2,345" },
+  { icon: FaShieldHalved, value: "4,567" },
 ];
 
 const Stats = () => {
+  const { t } = useTranslation();
+  const labels = t("home.stats.items", { returnObjects: true });
+
   return (
     <section className="relative w-full overflow-hidden bg-black py-10 sm:py-12 lg:py-16">
       <img
         src="/images/hsheep.jpeg"
-        alt="Rams at City Zoo"
+        alt={t("home.stats.imageAlt")}
         className="absolute inset-0 h-full w-full object-cover"
       />
       <div className="absolute inset-0 bg-black/60" />
@@ -23,7 +27,7 @@ const Stats = () => {
           const Icon = stat.icon;
           return (
             <div
-              key={stat.label}
+              key={index}
               data-aos="fade-up"
               data-aos-delay={index * 100}
             >
@@ -33,7 +37,7 @@ const Stats = () => {
                   {stat.value}
                 </p>
                 <p className="mt-1 text-sm text-white/90 sm:text-base lg:text-lg">
-                  {stat.label}
+                  {labels[index]}
                 </p>
               </div>
             </div>

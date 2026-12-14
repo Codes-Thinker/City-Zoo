@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
 
 @keyframes spin-slow {
@@ -44,4 +45,7 @@
       transform: translateY(-28px);
     }
   }
+}
+html[dir="rtl"] {
+  font-family: "Cairo", ui-sans-serif, system-ui, sans-serif;
 }

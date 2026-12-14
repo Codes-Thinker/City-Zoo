@@ -1,0 +1,169 @@
+{
+  "home": {
+    "hero": {
+      "buyTickets": "Buy Tickets",
+      "exploreMore": "Explore More",
+      "prev": "Previous slide",
+      "next": "Next slide",
+      "goTo": "Go to slide {{number}}",
+      "slides": [
+        {
+          "title": "Join Our Mission for Nature",
+          "text": "Be part of conservation efforts that protect endangered species while creating lasting memories."
+        },
+        {
+          "title": "Discover the Wild at City Zoo",
+          "text": "From roaring tigers to playful monkeys, explore the beauty and diversity of wildlife up close."
+        },
+        {
+          "title": "An Adventure Beyond Imagination",
+          "text": "Stroll through lush habitats, encounter exotic animals, and learn about their fascinating worlds."
+        }
+      ]
+    },
+    "welcome": {
+      "pill": "Welcome to City Zoo",
+      "heading": "Why You Should Visit Zoofari Park!",
+      "text": "At CityZoo, we are dedicated to creating a space where people of all ages can connect with nature and wildlife. Our mission is to provide not only entertainment but also education and awareness about animal care and conservation. With exciting exhibits, safe family facilities, and engaging activities, we strive to make every visit a joyful and meaningful experience for our guests.",
+      "points": [
+        "180 acres area covered",
+        "More Than 100 Types of Animals",
+        "All Animals are Under Security"
+      ],
+      "readMore": "Read More"
+    },
+    "facilities": {
+      "pill": "Our Services",
+      "heading": "Explore Our Facilities",
+      "text": "We provide top-notch services to make your visit comfortable, enjoyable, and memorable.",
+      "imageAlt": "Crowned crane at City Zoo",
+      "items": [
+        { "title": "Car Parking", "text": "Safe & spacious parking." },
+        { "title": "Zoo Shopping", "text": "Souvenirs, toys, and more." },
+        { "title": "Animal Photos", "text": "Capture zoo memories." },
+        { "title": "Free Hi-Speed WiFi", "text": "Stay connected anytime." },
+        { "title": "Guide Services", "text": "Professional guides available." },
+        { "title": "Playground", "text": "Fun play area for children." },
+        { "title": "Food & Beverages", "text": "Delicious meals & drinks." },
+        { "title": "Rest House", "text": "Relax & refresh comfortably." }
+      ]
+    },
+        "stats": {
+      "imageAlt": "Rams at City Zoo",
+      "items": [
+        "Total Animals",
+        "Daily Visitors",
+        "Total Memberships",
+        "Save Wildlife"
+      ]
+    },
+        "schoolVisits": {
+      "heading": "School Visit Experiences",
+      "text": "Our zoo visits provide a perfect blend of education, exploration, and fun. Students gain real-world knowledge about wildlife and environmental conservation.",
+      "features": [
+        "Educational Visit",
+        "Transport Facility Available",
+        "Guided Learning Sessions",
+        "Wildlife Awareness"
+      ],
+      "visits": [
+        {
+          "tag": "Educational Tour",
+          "title": "Guided Zoo Exploration",
+          "text": "Students explore wildlife with expert guides"
+        },
+        {
+          "tag": "Learning Activity",
+          "title": "Interactive Learning Sessions",
+          "text": "Engaging sessions about animals & conservation"
+        },
+        {
+          "tag": "Practical Learning",
+          "title": "Animal Observation Experience",
+          "text": "Close observation of different species"
+        },
+        {
+          "tag": "Team Activity",
+          "title": "Group Educational Activities",
+          "text": "Students participate in fun learning tasks"
+        },
+        {
+          "tag": "Nature Visit",
+          "title": "Outdoor Nature Exploration",
+          "text": "Learning beyond classrooms in natural environment"
+        },
+        {
+          "tag": "Awareness",
+          "title": "Wildlife Awareness Program",
+          "text": "Understanding conservation and ecosystem"
+        }
+      ],
+      "exploreMore": "Explore More"
+    },
+        "gallery": {
+      "pill": "Gallery",
+      "heading": "Explore Our Animal Gallery",
+      "text": "Step into the wild and discover the beauty of nature’s most fascinating creatures. Our gallery showcases animals from across the world, each captured in stunning detail to bring their charm and character closer to you.",
+      "loadMore": "Load More",
+      "alts": [
+        "Camel at the zoo",
+        "Marmoset monkey",
+        "Mouflon rams on a hill",
+        "Gazelles in their enclosure",
+        "Shaded zoo pathway",
+        "Arabian oryx herd",
+        "Gazelles behind a fence",
+        "Ibex on rocky ground"
+      ]
+    },
+        "testimonials": {
+      "pill": "Testimonials",
+      "heading": "What Our Visitors Say",
+      "quote": "\"{{text}}\"",
+      "goTo": "Go to testimonial {{number}}",
+      "items": [
+        {
+          "name": "David Chen",
+          "role": "Wildlife Photographer",
+          "text": "The safari zone was breathtaking! Watching lions roam freely felt like being transported straight to Africa. A must-visit for families."
+        },
+        {
+          "name": "Sophia Martinez",
+          "role": "Tourist",
+          "text": "The zoo is well maintained, animals look healthy and happy, and the staff is super friendly. My kids loved the giraffe feeding session!"
+        },
+        {
+          "name": "Amira Hassan",
+          "role": "Teacher",
+          "text": "Educational and fun! My students learned so much about conservation while enjoying the interactive exhibits and the flamingo sanctuary."
+        }
+      ]
+    },
+        "faq": {
+      "heading": "Frequently Asked Questions",
+      "imageAlt": "Egret perched on a bare tree",
+      "items": [
+        {
+          "question": "What animals can I see at the zoo?",
+          "answer": "Our zoo is home to a wide variety of animals including lions, elephants, giraffes, pandas, monkeys, and exotic birds."
+        },
+        {
+          "question": "What are the zoo's opening hours?",
+          "answer": "The zoo is open daily from 9:00 AM to 6:00 PM, including weekends and public holidays."
+        },
+        {
+          "question": "Are there any discounts available?",
+          "answer": "Yes! We offer discounts for students, children under 12, senior citizens, and group bookings."
+        },
+        {
+          "question": "Can I bring outside food into the zoo?",
+          "answer": "Outside food is not allowed inside the zoo, but we have multiple food courts and cafes with family-friendly options."
+        },
+        {
+          "question": "Is there parking available?",
+          "answer": "Yes, we provide ample parking space with both standard and VIP parking options near the entrance."
+        }
+      ]
+    }
+  }
+}
