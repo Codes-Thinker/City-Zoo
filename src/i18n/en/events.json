@@ -1,0 +1,116 @@
+{
+  "events": {
+    "hero": {
+      "getTickets": "Get Tickets",
+      "contactUs": "Contact Us",
+      "goTo": "Go to slide {{number}}",
+      "slides": [
+        {
+          "title": "Penguin Feeding Show",
+          "accent": "Live Performance",
+          "text": "Watch adorable penguins being fed by our zookeepers. Fun for all ages!",
+          "date": "Sep 15, 2025"
+        },
+        {
+          "title": "Lion Roar Experience",
+          "accent": "Close-Up Adventure",
+          "text": "Get close to the King of the Jungle in a safe, thrilling environment.",
+          "date": "Sep 20, 2025"
+        },
+        {
+          "title": "Giraffe Meet & Greet",
+          "accent": "Family Fun",
+          "text": "Feed and interact with our friendly giraffes. A perfect photo opportunity!",
+          "date": "Sep 25, 2025"
+        },
+        {
+          "title": "Zoo Funfair & Carnival",
+          "accent": "Stalls, Rides & Games",
+          "text": "A full day festival with food stalls, rides, live music, and clowns!",
+          "date": "Oct 5, 2025"
+        }
+      ]
+    },
+        "countdown": {
+      "imageAlt": "Event hall with gold chairs",
+      "badge": "Upcoming Event",
+      "title": [
+        { "text": "Zoo Funfair & Carnival", "style": "plain" },
+        { "text": "2025", "style": "highlight" }
+      ],
+      "text": "Join us for a full day of fun rides, animal shows, food stalls, and live performances!",
+      "units": ["Days", "Hours", "Minutes", "Seconds"],
+      "button": "Get Tickets Now"
+    },
+        "list": {
+      "heading": [
+        { "text": "Our", "style": "plain" },
+        { "text": "Exciting Events", "style": "highlight" }
+      ],
+      "tabs": {
+        "all": "All",
+        "shows": "Shows",
+        "encounters": "Animal Encounters",
+        "carnivals": "Carnivals"
+      },
+      "getTickets": "Get Tickets",
+      "duration": "2 hours",
+      "items": [
+        {
+          "title": "Penguin Feeding Show",
+          "subtitle": "Live Performance",
+          "text": "Watch adorable penguins being fed by our zookeepers. Fun for all ages!",
+          "date": "Sep 15, 2025"
+        },
+        {
+          "title": "Lion Roar Experience",
+          "subtitle": "Close-Up Adventure",
+          "text": "Get close to the King of the Jungle in a safe, thrilling environment.",
+          "date": "Sep 20, 2025"
+        },
+        {
+          "title": "Giraffe Meet & Greet",
+          "subtitle": "Family Fun",
+          "text": "Feed and interact with our friendly giraffes. A perfect photo opportunity!",
+          "date": "Sep 25, 2025"
+        },
+        {
+          "title": "Aviary Bird Watching",
+          "subtitle": "Al Khor Park",
+          "text": "Explore an expansive aviary featuring peacocks, lovebirds, flamingos, parrots, and geese—a birdwatcher’s paradise!",
+          "date": "Oct 10, 2025"
+        },
+        {
+          "title": "Panda House Visit",
+          "subtitle": "Special Exhibit",
+          "text": "Meet Suhail & Thuraya, Qatar’s first giant pandas at Al Khor—an exclusive and unforgettable experience.",
+          "date": "Oct 25, 2025"
+        },
+        {
+          "title": "Zoo Funfair & Carnival",
+          "subtitle": "Stalls, Rides & Games",
+          "text": "A full-day festival with food stalls, rides, live music, and clowns!",
+          "date": "Oct 5, 2025"
+        },
+        {
+          "title": "Miniature Train Ride",
+          "subtitle": "Family Fun",
+          "text": "Ride through beautiful green landscapes of Al Khor Park & Zoo on a charming mini train—perfect for families.",
+          "date": "Oct 12, 2025"
+        },
+        {
+          "title": "Zoo Museum Tour",
+          "subtitle": "Educational Exhibit",
+          "text": "Tour the on-site museum at Al Khor Park to learn about local wildlife, conservation efforts, and the region’s ecosystem.",
+          "date": "Oct 15, 2025"
+        },
+        {
+          "title": "Baladna Farm Adventure",
+          "subtitle": "Animal Farm Experience",
+          "text": "Visit Baladna Park to meet cows, emus, wallabies, peacocks, and enjoy activities like ziplining, go-karts, and archery.",
+          "date": "Oct 20, 2025"
+        }
+      ]
+    }
+  }
+}
