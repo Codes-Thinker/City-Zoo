@@ -1,0 +1,348 @@
+{
+  "admin": {
+    "nav": {
+      "overview": "Overview",
+      "animals": "Animals",
+      "events": "Events",
+      "bookings": "Bookings",
+      "messages": "Messages",
+      "users": "Users",
+      "settings": "Settings",
+      "notFound": "Page not found"
+    },
+    "layout": {
+      "search": "Search...",
+      "notifications": "Notifications",
+      "backToSite": "Back to website",
+      "toggleMenu": "Toggle menu",
+      "closeMenu": "Close menu",
+      "logout": "Logout",
+      "language": "Language",
+      "roleAdmin": "Admin",
+      "account": "Account menu",
+      "unreadMessages_one": "{{count}} unread message",
+      "unreadMessages_other": "{{count}} unread messages"
+    },
+    "ui": {
+      "search": "Search...",
+      "loading": "Loading...",
+      "noResults": "No results found",
+      "showing": "Showing {{from}}–{{to}} of {{total}}",
+      "previous": "Previous",
+      "next": "Next",
+      "cancel": "Cancel",
+      "confirm": "Confirm",
+      "delete": "Delete",
+      "close": "Close",
+      "dismiss": "Dismiss"
+    },
+    "overview": {
+      "currency": "QAR",
+      "stats": {
+        "tickets": "Tickets booked",
+        "animals": "Animals",
+        "visitors": "Today's visitors",
+        "revenue": "Today's revenue"
+      },
+      "upFromYesterday": "up from yesterday",
+      "downFromYesterday": "down from yesterday",
+      "weekly": "This week's tickets",
+      "monthly": "Total visitors",
+      "year": "Year",
+      "revenue": "Ticket revenue",
+      "tickets": "Tickets",
+      "types": {
+        "adult": "Adult",
+        "child": "Child",
+        "foreign": "Foreign"
+      },
+      "latest": "Latest bookings",
+      "viewAll": "View all",
+      "columns": {
+        "name": "Name",
+        "date": "Date - Time",
+        "tickets": "No. of tickets",
+        "amount": "Amount",
+        "status": "Status"
+      },
+      "status": {
+        "booked": "Booked",
+        "pending": "Pending",
+        "cancelled": "Cancelled"
+      }
+    },
+    "bookings": {
+      "columns": {
+        "name": "Name",
+        "email": "Email",
+        "visitDate": "Visit date",
+        "tickets": "Tickets",
+        "type": "Type",
+        "amount": "Amount",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "allStatuses": "All statuses",
+      "view": "View booking",
+      "delete": "Delete booking",
+      "deleteTitle": "Delete booking",
+      "deleteText": "Delete the booking for {{name}}? This cannot be undone.",
+      "deleted": "Booking deleted",
+      "statusUpdated": "Status updated",
+      "error": "Something went wrong. Please try again.",
+      "empty": "No bookings yet",
+      "detail": {
+        "back": "Back to bookings",
+        "title": "Booking details",
+        "id": "Booking ID",
+        "createdAt": "Booked on",
+        "notFound": "Booking not found"
+      }
+    },
+    "messages": {
+      "columns": {
+        "name": "Name",
+        "email": "Email",
+        "subject": "Subject",
+        "date": "Received",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "filters": {
+        "all": "All messages",
+        "unread": "Unread",
+        "read": "Read"
+      },
+      "status": {
+        "new": "New",
+        "read": "Read"
+      },
+      "markAllRead": "Mark all as read",
+      "markUnread": "Mark as unread",
+      "view": "Open message",
+      "delete": "Delete message",
+      "deleteTitle": "Delete message",
+      "deleteText": "Delete the message from {{name}}? This cannot be undone.",
+      "deleted": "Message deleted",
+      "allMarked": "All messages marked as read",
+      "markedUnread": "Marked as unread",
+      "error": "Something went wrong. Please try again.",
+      "empty": "No messages yet",
+      "noSubject": "(No subject)",
+      "detail": {
+        "from": "From",
+        "email": "Email",
+        "phone": "Phone",
+        "topic": "Topic",
+        "received": "Received",
+        "message": "Message",
+        "reply": "Reply by email"
+      },
+      "topics": {
+        "general": "General inquiry",
+        "tickets": "Tickets",
+        "animals": "Animals",
+        "events": "Events",
+        "school": "School visits",
+        "other": "Other"
+      }
+    },
+    "users": {
+      "add": "Add user",
+      "columns": {
+        "name": "Name",
+        "email": "Email",
+        "role": "Role",
+        "joined": "Joined",
+        "actions": "Actions"
+      },
+      "roles": {
+        "admin": "Admin",
+        "visitor": "Visitor"
+      },
+      "allRoles": "All roles",
+      "you": "You",
+      "delete": "Delete user",
+      "deleteTitle": "Delete user",
+      "deleteText": "Delete the account of {{name}}? This cannot be undone.",
+      "deleted": "User deleted",
+      "roleUpdated": "Role updated",
+      "created": "User created",
+      "empty": "No users found",
+      "cannotChangeSelf": "You cannot change your own role",
+      "cannotDeleteSelf": "You cannot delete your own account",
+      "errors": {
+        "name": "Please enter a name",
+        "email": "Please enter a valid email address",
+        "password": "Password must be at least 6 characters",
+        "emailTaken": "This email is already registered",
+        "lastAdmin": "At least one admin must remain",
+        "generic": "Something went wrong. Please try again."
+      },
+      "form": {
+        "title": "Add user",
+        "name": "Full name",
+        "email": "Email address",
+        "password": "Password",
+        "role": "Role",
+        "namePlaceholder": "Enter full name",
+        "emailPlaceholder": "Enter email address",
+        "passwordPlaceholder": "Enter password",
+        "submit": "Create user"
+      }
+    },
+    "settings": {
+      "profile": {
+        "title": "Profile",
+        "name": "Full name",
+        "email": "Email address",
+        "namePlaceholder": "Enter full name",
+        "emailPlaceholder": "Enter email address",
+        "save": "Save changes",
+        "saved": "Profile updated"
+      },
+      "password": {
+        "title": "Change password",
+        "current": "Current password",
+        "new": "New password",
+        "confirm": "Confirm new password",
+        "currentPlaceholder": "Enter current password",
+        "newPlaceholder": "Enter new password",
+        "confirmPlaceholder": "Confirm new password",
+        "update": "Update password",
+        "updated": "Password updated",
+        "show": "Show password",
+        "hide": "Hide password"
+      },
+      "errors": {
+        "name": "Please enter a name",
+        "email": "Please enter a valid email address",
+        "emailTaken": "This email is already registered",
+        "currentRequired": "Please enter your current password",
+        "wrongPassword": "Current password is incorrect",
+        "password": "Password must be at least 6 characters",
+        "mismatch": "Passwords do not match",
+        "generic": "Something went wrong. Please try again."
+      }
+    },
+    "animals": {
+      "add": "Add animal",
+      "columns": {
+        "photo": "Photo",
+        "name": "Name",
+        "type": "Category",
+        "price": "Price",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "types": {
+        "wild": "Wild",
+        "farm": "Farm"
+      },
+      "allTypes": "All categories",
+      "status": {
+        "active": "Active",
+        "hidden": "Hidden"
+      },
+      "toggleLabel": "Show on website",
+      "edit": "Edit animal",
+      "delete": "Delete animal",
+      "deleteTitle": "Delete animal",
+      "deleteText": "Delete {{name}}? This cannot be undone.",
+      "deleted": "Animal deleted",
+      "created": "Animal added",
+      "updated": "Animal updated",
+      "statusUpdated": "Status updated",
+      "error": "Something went wrong. Please try again.",
+      "empty": "No animals yet",
+      "errors": {
+        "required": "This field is required",
+        "price": "Please enter a valid price"
+      },
+      "form": {
+        "back": "Back to animals",
+        "titleNew": "Add animal",
+        "titleEdit": "Edit animal",
+        "nameEn": "Name (English)",
+        "nameAr": "Name (Arabic)",
+        "textEn": "Description (English)",
+        "textAr": "Description (Arabic)",
+        "type": "Category",
+        "price": "Price ($)",
+        "image": "Image path",
+        "imageHint": "A file inside public/images, for example /images/c1.jpeg",
+        "habitat": "Habitat",
+        "habitatAr": "Habitat (Arabic)",
+        "diet": "Diet",
+        "dietAr": "Diet (Arabic)",
+        "use": "Use",
+        "useAr": "Use (Arabic)",
+        "skill": "Skill",
+        "skillAr": "Skill (Arabic)",
+        "arabicHint": "Optional. If empty, the English text is shown on the Arabic site.",
+        "save": "Save",
+        "cancel": "Cancel",
+        "notFound": "Animal not found"
+      }
+    },
+    "events": {
+      "add": "Add event",
+      "columns": {
+        "photo": "Photo",
+        "title": "Title",
+        "category": "Category",
+        "date": "Date",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "categories": {
+        "shows": "Shows",
+        "encounters": "Animal Encounters",
+        "carnivals": "Carnivals"
+      },
+      "allCategories": "All categories",
+      "status": {
+        "active": "Active",
+        "hidden": "Hidden"
+      },
+      "toggleLabel": "Show on website",
+      "edit": "Edit event",
+      "delete": "Delete event",
+      "deleteTitle": "Delete event",
+      "deleteText": "Delete {{name}}? This cannot be undone.",
+      "deleted": "Event deleted",
+      "created": "Event added",
+      "updated": "Event updated",
+      "statusUpdated": "Status updated",
+      "error": "Something went wrong. Please try again.",
+      "empty": "No events yet",
+      "errors": {
+        "required": "This field is required",
+        "hours": "Enter a whole number from 1 to 24"
+      },
+      "form": {
+        "back": "Back to events",
+        "titleNew": "Add event",
+        "titleEdit": "Edit event",
+        "titleEn": "Title (English)",
+        "titleAr": "Title (Arabic)",
+        "subtitleEn": "Subtitle (English)",
+        "subtitleAr": "Subtitle (Arabic)",
+        "textEn": "Description (English)",
+        "textAr": "Description (Arabic)",
+        "category": "Category",
+        "date": "Date",
+        "hours": "Duration (hours)",
+        "image": "Image path",
+        "imageHint": "A file inside public/images, for example /images/ea1.avif",
+        "save": "Save",
+        "cancel": "Cancel",
+        "notFound": "Event not found"
+      }
+    },
+    "notFound": {
+      "text": "This dashboard page does not exist.",
+      "back": "Back to overview"
+    }
+  }
+}

@@ -3,12 +3,18 @@
     "hero": {
       "imageAlt": "Emus at Wild Zoo",
       "title": [
-        { "text": "Welcome to", "style": "plain" },
-        { "text": "Wild Zoo", "style": "highlight" }
+        {
+          "text": "Welcome to",
+          "style": "plain"
+        },
+        {
+          "text": "Wild Zoo",
+          "style": "highlight"
+        }
       ],
       "text": "Explore & Shop for Wildlife Adventures"
     },
-        "collection": {
+    "collection": {
       "heading": "Animal Collection",
       "search": "Search...",
       "sortLabel": "Sort by price",
@@ -85,23 +91,12 @@
         }
       ]
     },
-        "modal": {
+    "modal": {
       "close": "Close",
       "habitat": "Habitat",
       "diet": "Diet",
       "use": "Use",
       "skill": "Skill"
-    },
-        "countdown": {
-      "imageAlt": "Event hall with gold chairs",
-      "badge": "Upcoming Event",
-      "title": [
-        { "text": "Zoo Funfair & Carnival", "style": "plain" },
-        { "text": "2025", "style": "highlight" }
-      ],
-      "text": "Join us for a full day of fun rides, animal shows, food stalls, and live performances!",
-      "units": ["Days", "Hours", "Minutes", "Seconds"],
-      "button": "Get Tickets Now"
     }
   }
 }

@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 const columns = [
@@ -85,12 +86,12 @@ const Gallery = () => {
         </div>
 
         <div data-aos="fade-up" className="mt-14 flex justify-center lg:mt-16">
-          <button
-            type="button"
-            className="cursor-pointer rounded-full bg-gradient-to-b from-[#1f6a2a] to-[#f5c10e] px-7 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg lg:px-8 lg:py-3 lg:text-base"
+          <Link
+            to="/services"
+            className="rounded-full bg-gradient-to-b from-[#1f6a2a] to-[#f5c10e] px-7 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg lg:px-8 lg:py-3 lg:text-base"
           >
             {t("home.gallery.loadMore")}
-          </button>
+          </Link>
         </div>
       </div>
     </section>

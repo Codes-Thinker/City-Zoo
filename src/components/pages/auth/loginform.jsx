@@ -1,19 +1,23 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { FaEnvelope, FaLock } from "react-icons/fa";
 import AuthField from "./authfield";
+import { useAuth } from "../../../context/useauth";
 
 const LoginForm = () => {
   const { t } = useTranslation();
-  const navigate = useNavigate();
+  const { login } = useAuth();
   const [values, setValues] = useState({ email: "", password: "" });
   const [errors, setErrors] = useState({});
+  const [formError, setFormError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setValues({ ...values, [name]: value });
     setErrors({ ...errors, [name]: false });
+    setFormError("");
   };
 
   const validate = () => {
@@ -27,12 +31,20 @@ const LoginForm = () => {
     return next;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const next = validate();
     setErrors(next);
-    if (Object.keys(next).length === 0) {
-      navigate("/");
+    if (Object.keys(next).length > 0) return;
+
+    setSubmitting(true);
+    try {
+      await login(values);
+    } catch (error) {
+      setFormError(
+        error.code === "invalidCredentials" ? "invalidCredentials" : "generic"
+      );
+      setSubmitting(false);
     }
   };
 
@@ -53,6 +65,15 @@ const LoginForm = () => {
           onSubmit={handleSubmit}
           className="px-5 pb-8 pt-7 sm:px-8 sm:pb-8 sm:pt-8"
         >
+          {formError && (
+            <p
+              role="alert"
+              className="mb-4 rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700 rtl:leading-6"
+            >
+              {t(`auth.login.errors.${formError}`)}
+            </p>
+          )}
+
           <div className="flex flex-col gap-4">
             <AuthField
               label={t("auth.login.fields.email")}
@@ -79,17 +100,18 @@ const LoginForm = () => {
           </div>
 
           <div className="mt-6 flex justify-end">
-            <button
-              type="button"
-              className="cursor-pointer text-[15px] text-slate-900 hover:underline"
+            <Link
+              to="/contact"
+              className="text-[15px] text-slate-900 transition-colors duration-300 hover:text-[#0a7d3a] hover:underline"
             >
               {t("auth.login.forgot")}
-            </button>
+            </Link>
           </div>
 
           <button
             type="submit"
-            className="mt-6 h-10 w-full cursor-pointer rounded bg-gradient-to-r from-[#008438] to-[#006837] text-base font-bold text-white shadow-[0_8px_18px_rgba(0,104,55,0.3)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 rtl:bg-gradient-to-l"
+            disabled={submitting}
+            className="mt-6 h-10 w-full cursor-pointer rounded bg-gradient-to-r from-[#008438] to-[#006837] text-base font-bold text-white shadow-[0_8px_18px_rgba(0,104,55,0.3)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 rtl:bg-gradient-to-l"
           >
             {t("auth.login.submit")}
           </button>

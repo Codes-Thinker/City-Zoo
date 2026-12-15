@@ -1,0 +1,106 @@
+{
+  "contact": {
+    "hero": {
+      "imageAlt": "Children visiting Wildlife Zoo",
+      "title": "Welcome to Wildlife Zoo",
+      "text": "Discover exotic animals, learn about conservation, and experience the beauty of wildlife up close.",
+      "tagline": "Adventure awaits you!",
+      "explore": "Explore Animal",
+      "plan": "Plan Your Visit",
+      "stats": ["Animal Species", "Conservation Programs", "Visitors Yearly"]
+    },
+        "location": {
+      "pill": "Zoo Location",
+      "heading": "Visit Our Wildlife Sanctuary",
+      "text": "Explore a world of wildlife! Our zoo is open year-round and located in the heart of the city. Come with your family and enjoy the amazing animals, nature trails, and fun activities.",
+      "mapTitle": "Wildlife Zoo Park location map",
+      "name": "Wildlife Zoo Park",
+      "addressLines": ["123 Wildlife Avenue", "Melbourne, VIC 3000"],
+      "directions": "Get Directions",
+      "copy": "Copy Address",
+      "copied": "Copied!",
+      "retry": "Retry",
+      "offlineTitle": "You're offline",
+      "offlineText": "The website is working fine, but your internet connection seems to be down. The map will load automatically when you're back online.",
+      "loading": "Loading map…",
+      "slowTitle": "Still loading…",
+      "slowText": "Your connection looks slow or unstable. The website is working, the map just needs a better connection.",
+      "transport": [
+        {
+          "title": "By Car",
+          "text": "Free parking available. Follow signs to Zoo parking area."
+        },
+        {
+          "title": "Public Transport",
+          "text": "Bus routes 505 and 506 stop right outside the zoo entrance."
+        }
+      ]
+    },
+        "team": {
+      "heading": "Contact Our Zoo Team",
+      "text": "Have a question, feedback, or a visit to plan? Our friendly team is here to help and will get back to you as soon as possible.",
+      "form": {
+        "title": "Send us a Message",
+        "subtitle": "Fill out the form below and we'll get back to you.",
+        "fields": {
+          "name": "Your Full Name",
+          "email": "Your Email Address",
+          "topic": "Choose a Topic",
+          "subject": "Subject",
+          "message": "Your Message"
+        },
+        "topics": [
+          "General Inquiry",
+          "Tickets & Booking",
+          "Animal Information",
+          "Events & Carnivals",
+          "School Visits",
+          "Other"
+        ],
+        "send": "Send Message",
+        "sent": "Message sent. Thank you for contacting us!",
+        "error": "We couldn't send your message. Please try again.",
+        "errors": {
+          "name": "Please enter your full name.",
+          "email": "Please enter a valid email address.",
+          "topic": "Please choose a topic.",
+          "subject": "Please enter a subject.",
+          "message": "Please write your message."
+        }
+      },
+      "info": {
+        "title": "Contact Information",
+        "items": [
+          {
+            "label": "Email",
+            "value": "info@wildlifezoo.com",
+            "note": "We'll reply within 24 hours"
+          },
+          {
+            "label": "Phone",
+            "value": "+974 4400 0000",
+            "note": "Daily 9:00 AM - 6:00 PM"
+          },
+          {
+            "label": "Visit Us",
+            "value": "Al Khor Park, Qatar",
+            "note": "Open every day"
+          }
+        ]
+      },
+      "support": {
+        "title": "Quick Support",
+        "items": [
+          {
+            "label": "Download Tickets",
+            "value": "Access your zoo tickets"
+          },
+          {
+            "label": "Visit FAQs",
+            "value": "Find answers about zoo timings & events"
+          }
+        ]
+      }
+    }
+  }
+}

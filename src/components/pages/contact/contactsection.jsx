@@ -14,6 +14,8 @@ import {
 } from "react-icons/fi";
 import { FaPaw, FaHeading } from "react-icons/fa";
 import useDir from "../../../i18n/usedir";
+import { useTickets } from "../../common/ticketcontext";
+import { addMessage } from "../../../services/messagesservice";
 
 const topicIds = ["general", "tickets", "animals", "events", "school", "other"];
 
@@ -32,7 +34,7 @@ const contacts = [
 
 const support = [
   { icon: FiDownload, button: true },
-  { icon: FiMessageCircle, to: "/" },
+  { icon: FiMessageCircle, to: "/#faq" },
 ];
 
 const initial = { name: "", email: "", topic: "", subject: "", message: "" };
@@ -68,7 +70,7 @@ const CardHeader = ({ icon: Icon, title }) => (
   </div>
 );
 
-const Row = ({ item, text, padding, showNote }) => {
+const Row = ({ item, text, padding, showNote, onAction }) => {
   const Icon = item.icon;
   const rowClass = `group relative flex w-full items-center gap-4 rounded-xl text-start ${padding}`;
 
@@ -114,7 +116,11 @@ const Row = ({ item, text, padding, showNote }) => {
   }
   if (item.button) {
     return (
-      <button type="button" className={`${rowClass} cursor-pointer`}>
+      <button
+        type="button"
+        onClick={onAction}
+        className={`${rowClass} cursor-pointer`}
+      >
         {content}
       </button>
     );
@@ -125,6 +131,7 @@ const Row = ({ item, text, padding, showNote }) => {
 const ContactSection = () => {
   const { t } = useTranslation();
   const { isRtl } = useDir();
+  const { openTickets } = useTickets();
   const topics = t("contact.team.form.topics", { returnObjects: true });
   const infoItems = t("contact.team.info.items", { returnObjects: true });
   const supportItems = t("contact.team.support.items", { returnObjects: true });
@@ -134,6 +141,8 @@ const ContactSection = () => {
   const [values, setValues] = useState(initial);
   const [errors, setErrors] = useState({});
   const [sent, setSent] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     if (!sent) return;
@@ -147,13 +156,30 @@ const ContactSection = () => {
     setErrors((prev) => ({ ...prev, [name]: false }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (submitting) return;
     const next = validate(values);
     setErrors(next);
-    if (Object.keys(next).length === 0) {
+    if (Object.keys(next).length > 0) return;
+
+    setSubmitting(true);
+    setFailed(false);
+    setSent(false);
+    try {
+      await addMessage({
+        name: values.name,
+        email: values.email,
+        topic: values.topic,
+        subject: values.subject,
+        message: values.message,
+      });
       setValues(initial);
       setSent(true);
+    } catch {
+      setFailed(true);
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -271,7 +297,8 @@ const ContactSection = () => {
 
                   <button
                     type="submit"
-                    className="flex h-14 w-full cursor-pointer items-center justify-center gap-2.5 rounded-xl bg-[#10552e] text-base font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110"
+                    disabled={submitting}
+                    className="flex h-14 w-full cursor-pointer items-center justify-center gap-2.5 rounded-xl bg-[#10552e] text-base font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:hover:brightness-100"
                   >
                     <FiSend className="text-lg rtl:-scale-x-100" />
                     {t("contact.team.form.send")}
@@ -283,6 +310,15 @@ const ContactSection = () => {
                       className="text-center text-base font-medium text-[#0f5a2e] rtl:leading-7"
                     >
                       {t("contact.team.form.sent")}
+                    </p>
+                  )}
+
+                  {failed && (
+                    <p
+                      role="alert"
+                      className="text-center text-base font-medium text-red-600 rtl:leading-7"
+                    >
+                      {t("contact.team.form.error")}
                     </p>
                   )}
                 </form>
@@ -325,6 +361,7 @@ const ContactSection = () => {
                       text={supportItems[index]}
                       padding="p-4"
                       showNote={false}
+                      onAction={openTickets}
                     />
                   ))}
                 </div>

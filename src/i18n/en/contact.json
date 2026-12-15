@@ -59,6 +59,7 @@
         ],
         "send": "Send Message",
         "sent": "Message sent. Thank you for contacting us!",
+        "error": "We couldn't send your message. Please try again.",
         "errors": {
           "name": "Please enter your full name.",
           "email": "Please enter a valid email address.",

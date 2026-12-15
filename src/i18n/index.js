@@ -15,9 +15,11 @@ import enContact from "./en/contact.json";
 import arContact from "./ar/contact.json";
 import enAuth from "./en/auth.json";
 import arAuth from "./ar/auth.json";
+import enAdmin from "./en/admin.json";
+import arAdmin from "./ar/admin.json";
 
-const en = { ...enCommon, ...enHome, ...enAbout, ...enServices, ...enEvents, ...enContact, ...enAuth };
-const ar = { ...arCommon, ...arHome, ...arAbout, ...arServices, ...arEvents, ...arContact, ...arAuth };
+const en = { ...enCommon, ...enHome, ...enAbout, ...enServices, ...enEvents, ...enContact, ...enAuth, ...enAdmin };
+const ar = { ...arCommon, ...arHome, ...arAbout, ...arServices, ...arEvents, ...arContact, ...arAuth, ...arAdmin };
 
 i18n
   .use(LanguageDetector)

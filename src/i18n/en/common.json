@@ -9,7 +9,9 @@
     "languages": "Languages",
     "login": "Login",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "dashboard": "Dashboard",
+    "logout": "Logout"
   },
   "footer": {
     "about": "Explore wildlife like never before. Join us in our mission to protect endangered species and provide education about the animal kingdom.",

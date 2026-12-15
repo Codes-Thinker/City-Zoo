@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { useTickets } from "../../common/ticketcontext";
 
 const images = [
   "/images/e1.avif",
@@ -11,6 +12,7 @@ const images = [
 
 const Hero = () => {
   const { t } = useTranslation();
+  const { openTickets } = useTickets();
   const slides = t("events.hero.slides", { returnObjects: true });
   const [current, setCurrent] = useState(0);
 
@@ -61,6 +63,7 @@ const Hero = () => {
             <div className="mt-4 flex flex-col items-center justify-center gap-3 sm:flex-row lg:mt-5">
               <button
                 type="button"
+                onClick={openTickets}
                 className="cursor-pointer whitespace-nowrap rounded-full bg-gradient-to-r from-[#00843d] from-40% to-[#fdc200] px-5 py-3 text-base font-semibold leading-6 text-white transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 rtl:bg-gradient-to-l sm:py-4 sm:text-lg"
               >
                 {t("events.hero.getTickets")}

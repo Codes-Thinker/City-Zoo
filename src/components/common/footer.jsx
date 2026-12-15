@@ -90,7 +90,7 @@ const Footer = () => {
 
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-y-9 px-4 pb-10 pt-14 sm:grid-cols-2 sm:gap-x-8 sm:px-6 lg:grid-cols-4 lg:gap-x-10 lg:px-8 lg:pb-12 lg:pt-16">
         <div data-aos="fade-up" className="sm:col-span-2 lg:col-span-1">
-          <Link to="/" className="group flex w-fit items-center">
+          <Link viewTransition to="/" className="group flex w-fit items-center">
             <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-gradient-to-br from-[#00a550] to-[#00793a] text-white shadow transition-transform duration-300 group-hover:-translate-x-1.5 group-hover:scale-110 rtl:group-hover:translate-x-1.5">
               <FaPaw className="text-2xl" />
             </span>
@@ -127,7 +127,7 @@ const Footer = () => {
           <ul className="mt-3 space-y-1 lg:mt-4 lg:space-y-2">
             {quickLinks.map((item) => (
               <li key={item.key}>
-                <Link to={item.path} className={linkClass}>
+                <Link viewTransition to={item.path} className={linkClass}>
                   <span className={dotClass} />
                   <span className={textClass}>{t(`nav.${item.key}`)}</span>
                 </Link>
@@ -141,7 +141,7 @@ const Footer = () => {
           <ul className="mt-3 space-y-1 lg:mt-4 lg:space-y-2">
             {resources.map((item) => (
               <li key={item.key}>
-                <Link to={item.path} className={linkClass}>
+                <Link viewTransition to={item.path} className={linkClass}>
                   <span className={dotClass} />
                   <span className={textClass}>{t(`footer.${item.key}`)}</span>
                 </Link>
@@ -194,7 +194,7 @@ const Footer = () => {
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 lg:gap-x-6">
             {policies.map((item) => (
-              <Link
+              <Link viewTransition
                 key={item.key}
                 to={item.path}
                 className="py-1 transition-colors duration-300 hover:text-[#fdc200]"

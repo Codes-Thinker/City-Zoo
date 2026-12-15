@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { FaPaw, FaTimes, FaCheck } from "react-icons/fa";
 import { TicketContext } from "./ticketcontext";
+import { addBooking } from "../../services/bookingsservice";
 
 const initial = { name: "", email: "", tickets: "", date: "" };
 
@@ -101,11 +102,13 @@ const TicketModal = ({ open, onClose }) => {
     setErrors((prev) => ({ ...prev, [name]: "" }));
   };
 
-  const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
     e.preventDefault();
     const next = validate(values, today);
     setErrors(next);
-    if (Object.keys(next).length === 0) setBooked(values);
+    if (Object.keys(next).length > 0) return;
+    await addBooking(values);
+    setBooked(values);
   };
 
   const handleBackdrop = (e) => {

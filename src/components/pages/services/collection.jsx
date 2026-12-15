@@ -4,37 +4,60 @@ import AOS from "aos";
 import { FaInfoCircle, FaSortAmountDown, FaSortAmountUp } from "react-icons/fa";
 import { FiChevronDown } from "react-icons/fi";
 import AnimalModal from "./animalmodal";
+import useDir from "../../../i18n/usedir";
+import { listAnimals } from "../../../services/animalsservice";
 
-const categories = ["All", "Wild", "Farm"];
-
-const animals = [
-  { id: 1, price: 2500, type: "Wild", image: "/images/c1.jpeg" },
-  { id: 2, price: 1800, type: "Wild", image: "/images/c2.jpeg" },
-  { id: 3, price: 2200, type: "Wild", image: "/images/c3.jpeg" },
-  { id: 4, price: 1500, type: "Farm", image: "/images/c4.jpeg" },
-  { id: 5, price: 900, type: "Farm", image: "/images/c5.jpeg" },
-  { id: 6, price: 3000, type: "Farm", image: "/images/c6.jpeg" },
-  { id: 7, price: 800, type: "Farm", image: "/images/c7.jpeg" },
-  { id: 8, price: 2000, type: "Wild", image: "/images/c8.jpeg" },
+const categories = [
+  { id: "all", key: "All" },
+  { id: "wild", key: "Wild" },
+  { id: "farm", key: "Farm" },
 ];
+
+const pick = (isRtl, ar, en) => (isRtl && ar ? ar : en);
 
 const Collection = () => {
   const { t } = useTranslation();
-  const texts = t("services.collection.items", { returnObjects: true });
+  const { isRtl } = useDir();
+  const [rows, setRows] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
-  const [category, setCategory] = useState("All");
+  const [category, setCategory] = useState("all");
   const [sorted, setSorted] = useState(false);
   const [selected, setSelected] = useState(null);
 
+  useEffect(() => {
+    let active = true;
+    listAnimals().then((data) => {
+      if (!active) return;
+      setRows(data.filter((animal) => animal.active));
+      setLoading(false);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const all = useMemo(
-    () => animals.map((animal, index) => ({ ...animal, ...texts[index] })),
-    [texts],
+    () =>
+      rows.map((animal) => ({
+        id: animal.id,
+        type: animal.type,
+        price: animal.price,
+        image: animal.image,
+        title: pick(isRtl, animal.nameAr, animal.nameEn),
+        text: pick(isRtl, animal.textAr, animal.textEn),
+        habitat: pick(isRtl, animal.habitatAr, animal.habitat),
+        diet: pick(isRtl, animal.dietAr, animal.diet),
+        use: pick(isRtl, animal.useAr, animal.use),
+        skill: pick(isRtl, animal.skillAr, animal.skill),
+      })),
+    [rows, isRtl]
   );
 
   const list = useMemo(() => {
     const term = search.trim().toLowerCase();
     const filtered = all.filter((animal) => {
-      const matchesCategory = category === "All" || animal.type === category;
+      const matchesCategory = category === "all" || animal.type === category;
       const matchesSearch =
         term === "" ||
         animal.title.toLowerCase().includes(term) ||
@@ -47,11 +70,11 @@ const Collection = () => {
   useEffect(() => {
     const timer = setTimeout(() => AOS.refreshHard(), 50);
     return () => clearTimeout(timer);
-  }, [list]);
+  }, [list, loading]);
 
   const SortIcon = sorted ? FaSortAmountUp : FaSortAmountDown;
   const selectedAnimal = selected
-    ? all.find((animal) => animal.id === selected)
+    ? all.find((animal) => animal.id === selected) || null
     : null;
 
   return (
@@ -85,8 +108,8 @@ const Collection = () => {
                 className="h-[42px] w-full cursor-pointer appearance-none rounded border border-slate-800 bg-white ps-3.5 pe-8 text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0f5a2e]/30"
               >
                 {categories.map((item) => (
-                  <option key={item} value={item}>
-                    {t(`services.collection.categories.${item}`)}
+                  <option key={item.id} value={item.id}>
+                    {t(`services.collection.categories.${item.key}`)}
                   </option>
                 ))}
               </select>
@@ -107,57 +130,66 @@ const Collection = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {list.map((animal, index) => (
-            <div
-              key={animal.id}
-              data-aos="fade-up"
-              data-aos-delay={(index % 3) * 100}
-            >
+        {loading ? (
+          <div className="flex justify-center py-20">
+            <span className="h-10 w-10 animate-spin rounded-full border-4 border-green-200 border-t-[#0b6a35]" />
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {list.map((animal, index) => (
               <div
-                role="button"
-                tabIndex={0}
-                onClick={() => setSelected(animal.id)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    setSelected(animal.id);
-                  }
-                }}
-                className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl bg-white shadow-[0_4px_14px_rgba(0,0,0,0.08)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_18px_36px_rgba(0,0,0,0.14)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f5a2e]"
+                key={animal.id}
+                data-aos="fade-up"
+                data-aos-delay={(index % 3) * 100}
               >
-                <div className="h-[190px] shrink-0 overflow-hidden sm:h-[209px]">
-                  <img
-                    src={animal.image}
-                    alt={animal.title}
-                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-                  />
-                </div>
+                <div
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => setSelected(animal.id)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setSelected(animal.id);
+                    }
+                  }}
+                  className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl bg-white shadow-[0_4px_14px_rgba(0,0,0,0.08)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_18px_36px_rgba(0,0,0,0.14)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f5a2e]"
+                >
+                  <div className="h-[190px] shrink-0 overflow-hidden sm:h-[209px]">
+                    <img
+                      src={animal.image}
+                      alt={animal.title}
+                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                    />
+                  </div>
 
-                <div className="flex flex-1 flex-col p-4 pt-5">
-                  <h3 className="text-xl font-bold leading-7 text-black rtl:leading-8">
-                    {animal.title}
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-5 text-slate-600 rtl:leading-6">
-                    {animal.text}
-                  </p>
-                  <div className="mt-auto flex items-center justify-between pt-4">
-                    <span dir="ltr" className="text-base font-medium text-black">
-                      ${animal.price}
-                    </span>
-                    <FaInfoCircle className="text-base text-black" />
+                  <div className="flex flex-1 flex-col p-4 pt-5">
+                    <h3 className="text-xl font-bold leading-7 text-black rtl:leading-8">
+                      {animal.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-5 text-slate-600 rtl:leading-6">
+                      {animal.text}
+                    </p>
+                    <div className="mt-auto flex items-center justify-between pt-4">
+                      <span
+                        dir="ltr"
+                        className="text-base font-medium text-black"
+                      >
+                        ${animal.price}
+                      </span>
+                      <FaInfoCircle className="text-base text-black" />
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          ))}
+            ))}
 
-          {list.length === 0 && (
-            <p className="col-span-full py-16 text-center text-base text-slate-500">
-              {t("services.collection.empty")}
-            </p>
-          )}
-        </div>
+            {list.length === 0 && (
+              <p className="col-span-full py-16 text-center text-base text-slate-500">
+                {t("services.collection.empty")}
+              </p>
+            )}
+          </div>
+        )}
       </div>
 
       <AnimalModal

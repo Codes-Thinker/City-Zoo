@@ -38,6 +38,22 @@ const AuthProvider = ({ children }) => {
     setStatus("anonymous");
   }, []);
 
+  const userId = user?.id;
+
+  const updateProfile = useCallback(
+    async (details) => {
+      const updated = await authService.updateProfile(userId, details);
+      setUser(updated);
+      return updated;
+    },
+    [userId]
+  );
+
+  const changePassword = useCallback(
+    (details) => authService.changePassword(userId, details),
+    [userId]
+  );
+
   const value = useMemo(
     () => ({
       user,
@@ -46,8 +62,10 @@ const AuthProvider = ({ children }) => {
       login,
       register,
       logout,
+      updateProfile,
+      changePassword,
     }),
-    [user, status, login, register, logout]
+    [user, status, login, register, logout, updateProfile, changePassword]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

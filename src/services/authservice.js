@@ -70,3 +70,32 @@ export const register = async ({ name, email, password }) => {
 export const logout = async () => {
   storage.remove(SESSION);
 };
+
+export const updateProfile = async (id, { name, email }) => {
+  const users = readUsers();
+  const target = users.find((item) => item.id === id);
+  if (!target) throw fail("notFound");
+  const cleanEmail = normalize(email);
+  if (users.some((item) => item.id !== id && item.email === cleanEmail)) {
+    throw fail("emailTaken");
+  }
+  const updated = { ...target, name: name.trim(), email: cleanEmail };
+  storage.set(
+    USERS,
+    users.map((item) => (item.id === id ? updated : item))
+  );
+  return publicUser(updated);
+};
+
+export const changePassword = async (id, { currentPassword, newPassword }) => {
+  const users = readUsers();
+  const target = users.find((item) => item.id === id);
+  if (!target) throw fail("notFound");
+  if (target.password !== currentPassword) throw fail("wrongPassword");
+  storage.set(
+    USERS,
+    users.map((item) =>
+      item.id === id ? { ...item, password: newPassword } : item
+    )
+  );
+};
