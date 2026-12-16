@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { NavLink, Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+// import { switchLanguage } from "../../i18n/switchlanguage";
 import { FaPaw } from "react-icons/fa";
 import {
   FiChevronDown,
