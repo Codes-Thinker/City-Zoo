@@ -21,12 +21,13 @@ import {
 
 const stop = (e) => e.stopPropagation();
 
+// Phones: one compact row per field. Larger screens: separate tiles.
 const Info = ({ label, children }) => (
-  <div className="rounded-xl bg-slate-50 p-3.5">
-    <p className="text-sm text-slate-500 rtl:leading-6">{label}</p>
-    <div className="mt-0.5 break-words text-base font-semibold text-slate-900 rtl:leading-7">
+  <div className="flex items-start justify-between gap-4 px-3 py-1.5 sm:block sm:rounded-xl sm:bg-slate-50 sm:p-3.5">
+    <dt className="shrink-0 text-xs text-slate-500 sm:text-sm rtl:leading-6">{label}</dt>
+    <dd className="min-w-0 text-end text-xs font-semibold text-slate-900 [overflow-wrap:anywhere] rtl:leading-7 sm:mt-0.5 sm:text-start sm:text-base">
       {children}
-    </div>
+    </dd>
   </div>
 );
 
@@ -287,11 +288,11 @@ const Messages = () => {
           title={viewing.subject || t("admin.messages.noSubject")}
           size="lg"
           footer={
-            <>
+            <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:justify-end">
               <button
                 type="button"
                 onClick={() => askDelete(viewing)}
-                className="flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-red-300 px-4 text-sm font-semibold text-red-700 transition-colors duration-300 hover:bg-red-50"
+                className="flex h-10 cursor-pointer items-center justify-center gap-2 rounded-lg border border-red-300 px-3 text-sm font-semibold text-red-700 transition-colors duration-300 hover:bg-red-50"
               >
                 <FiTrash2 className="text-lg" />
                 {t("admin.messages.delete")}
@@ -299,22 +300,22 @@ const Messages = () => {
               <button
                 type="button"
                 onClick={handleMarkUnread}
-                className="flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-slate-300 px-4 text-sm font-semibold text-slate-700 transition-colors duration-300 hover:bg-slate-100"
+                className="flex h-10 cursor-pointer items-center justify-center gap-2 rounded-lg border border-slate-300 px-3 text-sm font-semibold text-slate-700 transition-colors duration-300 hover:bg-slate-100"
               >
                 <FiEyeOff className="text-lg" />
                 {t("admin.messages.markUnread")}
               </button>
               <a
                 href={replyHref}
-                className="flex h-10 items-center gap-2 rounded-lg bg-[#0f5a2e] px-5 text-sm font-semibold text-white transition-all duration-300 hover:brightness-110"
+                className="order-first col-span-2 flex h-10 items-center justify-center gap-2 rounded-lg bg-[#0f5a2e] px-5 text-sm font-semibold text-white transition-all duration-300 hover:brightness-110 sm:order-last"
               >
                 <FiMail className="text-lg" />
                 {t("admin.messages.detail.reply")}
               </a>
-            </>
+            </div>
           }
         >
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <dl className="divide-y divide-slate-200 rounded-xl bg-slate-50 sm:grid sm:grid-cols-2 sm:gap-3 sm:divide-y-0 sm:bg-transparent">
             <Info label={t("admin.messages.detail.from")}>{viewing.name}</Info>
             <Info label={t("admin.messages.detail.email")}>
               <bdi dir="ltr">{viewing.email}</bdi>
@@ -334,13 +335,13 @@ const Messages = () => {
                 {dateTime.format(new Date(viewing.createdAt))}
               </bdi>
             </Info>
-          </div>
+          </dl>
 
           <div className="mt-4">
             <p className="mb-2 text-sm font-semibold text-slate-500 rtl:leading-6">
               {t("admin.messages.detail.message")}
             </p>
-            <p className="whitespace-pre-wrap break-words rounded-xl border border-slate-200 p-4 text-base leading-7 text-slate-800 rtl:leading-8">
+            <p className="max-h-[30dvh] overflow-y-auto whitespace-pre-wrap break-words rounded-xl border border-slate-200 p-3 text-[13px] leading-5 text-slate-800 rtl:leading-7 sm:max-h-none sm:p-4 sm:text-base sm:leading-7">
               {viewing.message}
             </p>
           </div>
